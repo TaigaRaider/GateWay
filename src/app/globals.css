@@ -256,3 +256,49 @@ p { max-width: 65ch; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* ─── Preloader: code editor ───
+   Total ≈ 1.6s, then lifts away. Hidden on repeat visits (html.seen) and under reduced motion. */
+.pre {
+  position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: var(--gutter);
+  background: var(--paper);
+  animation: pre-out 380ms cubic-bezier(.7, 0, .3, 1) 1.45s forwards;
+}
+.pre-win { width: min(100%, 520px); background: #111; color: #f4f3ee; border: var(--rule) solid var(--ink); box-shadow: var(--shadow) var(--shadow) 0 var(--signal); }
+.pre-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 2px solid #f4f3ee; font: 700 .8125rem/1 var(--font); }
+.pre-bar i { width: 11px; height: 11px; border: 2px solid #f4f3ee; }
+.pre-bar i:first-child { background: var(--signal); border-color: var(--signal); }
+.pre-bar span { margin-left: auto; }
+.pre-code { margin: 0; padding: 18px 14px 22px; font: 500 clamp(.8rem, 3.4vw, .95rem)/1.9 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; overflow: hidden; }
+.pre-line { display: flex; gap: 14px; white-space: pre; }
+.pre-line b { width: 1.2em; text-align: right; color: #8a8a84; font-weight: 400; }
+.pre-line code {
+  display: inline-block; overflow: hidden; width: 0; border-right: 2px solid transparent;
+  animation: type 380ms steps(var(--w), end) forwards, caret 380ms step-end;
+  animation-delay: calc(var(--i) * 380ms + 120ms), calc(var(--i) * 380ms + 120ms);
+}
+.pre-code .k { color: #ff8a5c; }
+.pre-code .f { color: #ffd166; }
+.pre-code .c { color: #8a8a84; }
+@keyframes type { to { width: calc(var(--w) * 1ch); } }
+@keyframes caret { 0%, 100% { border-right-color: #f4f3ee; } }
+@keyframes pre-out { to { transform: translateY(-100%); visibility: hidden; } }
+html.seen .pre { display: none; }
+
+/* ─── Entrance: elements "land" — they drop in from up-left as their hard shadow appears ─── */
+@keyframes land {
+  from { opacity: 0; transform: translate(-10px, -10px); }
+  to { opacity: 1; transform: none; }
+}
+.hero [data-enter] { animation: land 420ms cubic-bezier(.2, .9, .3, 1.2) both; animation-delay: calc(var(--d, 0) * 90ms + 1.6s); }
+html.seen .hero [data-enter] { animation-delay: calc(var(--d, 0) * 90ms + 80ms); }
+
+/* Scroll reveal only hides things once JavaScript has run (html.js), so nothing is lost without it. */
+html.js [data-reveal]:not(.in) { opacity: 0; transform: translate(-10px, -10px); }
+[data-reveal] { transition: opacity 380ms ease-out, transform 420ms cubic-bezier(.2, .9, .3, 1.2); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pre { display: none; }
+  .hero [data-enter] { animation: none; }
+  html.js [data-reveal]:not(.in) { opacity: 1; transform: none; }
+}

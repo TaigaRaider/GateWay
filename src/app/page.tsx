@@ -24,22 +24,22 @@ export default function Home() {
         <div className="wrap">
           <div>
             {PERSON.available && (
-              <p className="status"><i aria-hidden /> Taking new projects</p>
+              <p className="status" data-enter style={{ "--d": 0 } as React.CSSProperties}><i aria-hidden /> Taking new projects</p>
             )}
-            <p className="who">{PERSON.name} · {PERSON.role}, {PERSON.city}</p>
-            <h1 id="hero-title">From problem to peace.</h1>
-            <p className="lede" style={{ marginTop: "var(--s3)" }}>
+            <p className="who" data-enter style={{ "--d": 1 } as React.CSSProperties}>{PERSON.name} · {PERSON.role}, {PERSON.city}</p>
+            <h1 id="hero-title" data-enter style={{ "--d": 2 } as React.CSSProperties}>From problem to peace.</h1>
+            <p className="lede" data-enter style={{ marginTop: "var(--s3)", "--d": 3 } as React.CSSProperties}>
               Tell me what&apos;s frustrating you. I&apos;ll pin it down as clear requirements, model it, then build the
               software that fixes it: interface, API and database.
             </p>
-            <div className="acts">
+            <div className="acts" data-enter style={{ "--d": 4 } as React.CSSProperties}>
               <a className="btn" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
                 WhatsApp me your problem
               </a>
               <Link className="btn btn-plain" href="#work">See the work</Link>
             </div>
           </div>
-          <div className="pp" aria-label="How a project moves">
+          <div className="pp" aria-label="How a project moves" data-enter style={{ "--d": 5 } as React.CSSProperties}>
             <div><b>Problem</b><p>Scattered notes, a manual process, a tool nobody trusts.</p></div>
             <span className="arrow" aria-hidden>→</span>
             <div><b>Peace</b><p>One working system, modelled on paper first, shipped and handed over.</p></div>
@@ -60,7 +60,7 @@ export default function Home() {
         <div className="band"><div className="wrap">
           <div className="work">
             {PROJECTS.map((p) => (
-              <Link key={p.slug} href={`/work/${p.slug}`} className="card proj">
+              <Link key={p.slug} href={`/work/${p.slug}`} className="card proj" data-reveal>
                 <div className="shot">
                   <Image src={p.img} alt={`Screenshot of ${p.title}`} width={p.imgW} height={p.imgH} sizes="(max-width: 960px) 100vw, 50vw" />
                 </div>
@@ -83,7 +83,7 @@ export default function Home() {
         <div className="band"><div className="wrap">
           <div className="svc">
             {SERVICES.map((s) => (
-              <article key={s.title}>
+              <article key={s.title} data-reveal>
                 <h3>{s.title}</h3>
                 <p className="soft">{s.desc}</p>
                 <p className="price">Price on request</p>
@@ -104,7 +104,7 @@ export default function Home() {
         <div className="band"><div className="wrap">
           <ol className="steps">
             {PROCESS.map((s) => (
-              <li key={s.title}><h3>{s.title}</h3><p>{s.desc}</p></li>
+              <li key={s.title} data-reveal><h3>{s.title}</h3><p>{s.desc}</p></li>
             ))}
           </ol>
         </div></div>
@@ -123,7 +123,7 @@ export default function Home() {
           </div>
           <ol className="tl" aria-label="Timeline">
             {TIMELINE.map((t) => (
-              <li key={t.period}><b>{t.period}</b><div><strong>{t.title}</strong><p>{t.note}</p></div></li>
+              <li key={t.period} data-reveal><b>{t.period}</b><div><strong>{t.title}</strong><p>{t.note}</p></div></li>
             ))}
           </ol>
         </div></div>
@@ -134,7 +134,7 @@ export default function Home() {
         <Head id="stack" title="Tools I use" />
         <div className="band"><div className="wrap stack">
           {STACK.map((g) => (
-            <div key={g.group}>
+            <div key={g.group} data-reveal>
               <h3>{g.group}</h3>
               <ul>{g.items.map((i) => <li key={i}>{i}</li>)}</ul>
             </div>
@@ -148,7 +148,7 @@ export default function Home() {
           <Head id="said" title="What people say" />
           <div className="band"><div className="wrap quotes">
             {TESTIMONIALS.map((t) => (
-              <figure key={t.name} className="card">
+              <figure key={t.name} className="card" data-reveal>
                 <blockquote>“{t.quote}”</blockquote>
                 <figcaption>{t.name}, {t.role}</figcaption>
               </figure>

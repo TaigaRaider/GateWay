@@ -5,6 +5,8 @@ import { PERSON, STACK } from "@/content/site";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import ActionBar from "@/components/ActionBar";
+import Preloader from "@/components/Preloader";
+import Reveal from "@/components/Reveal";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -44,6 +46,9 @@ export const viewport: Viewport = {
   ],
 };
 
+const BOOT =
+  "try{var d=document.documentElement;d.classList.add('js');if(sessionStorage.getItem('gw-pre'))d.classList.add('seen');else sessionStorage.setItem('gw-pre','1')}catch(e){}";
+
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -60,13 +65,19 @@ const personJsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-NG" className={archivo.variable}>
+    <html lang="en-NG" className={archivo.variable} suppressHydrationWarning>
+      <head>
+        {/* Runs before paint: enables scroll reveal and skips the preloader on repeat visits. */}
+        <script dangerouslySetInnerHTML={{ __html: BOOT }} />
+      </head>
       <body>
+        <Preloader />
         <a href="#main" className="sr-only">Skip to content</a>
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
         <ActionBar />
+        <Reveal />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
