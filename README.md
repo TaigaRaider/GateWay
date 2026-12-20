@@ -1,16 +1,18 @@
 # GateWay
 
-Personal portfolio for **Adetunji Timothy Ojo** — freelance full-stack engineer. A neo-brutalist, motion-led single page built with Next.js 16, React 19, Tailwind CSS v4 and GSAP, with a small WebGL hero.
+Personal site for **Adetunji Timothy Ojo**, full-stack engineer and voice-over artist in Abuja. A minimal neo-brutalist ("Spec sheet") site built with Next.js 16 and React 19, framed around one idea: from problem to peace.
 
 Live: [gate-way-one.vercel.app](https://gate-way-one.vercel.app)
 
 ## Stack
 
-- **Framework:** Next.js 16 (App Router, Turbopack, Cache Components)
-- **UI:** React 19, Tailwind CSS v4
-- **Motion:** GSAP + ScrollTrigger, Framer Motion, Lenis smooth scroll
-- **3D:** three.js via `@react-three/fiber` and `@react-three/drei`
+- **Framework:** Next.js 16 (App Router, Cache Components)
+- **UI:** React 19, plain CSS tokens in `src/app/globals.css`, Archivo via `next/font`
 - **Email:** Resend (optional) with a mailto fallback
+
+## Editing content
+
+All copy and facts live in `src/content/site.ts`. A field set to `null` shows a dashed "To fill" box on the site; the CV link and testimonials stay hidden until they're filled in.
 
 ## Getting started
 

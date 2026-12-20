@@ -1,0 +1,173 @@
+// All site copy and facts live here. Edit this file to update the site.
+// A field set to `null` renders as a visible "To fill" placeholder (or is hidden
+// where noted) — never replace one with a made-up fact.
+
+export const PERSON = {
+  name: "Adetunji Timothy Ojo",
+  role: "Full-stack engineer",
+  city: "Abuja",
+  email: "o.adetunjitimothy@gmail.com",
+  whatsappDisplay: "0807 369 3233",
+  whatsappIntl: "2348073693233",
+  github: "https://github.com/TaigaRaider",
+  linkedin: "https://www.linkedin.com/in/adetunjiojo",
+  /** Path or URL of the CV PDF. While null, the CV link is hidden. */
+  cvUrl: null as string | null,
+  /** Shows the "Taking new projects" line in the hero. */
+  available: true,
+};
+
+export const whatsappLink = (text = "Hi Timothy, I found your site and I'd like to talk about a project.") =>
+  `https://wa.me/${PERSON.whatsappIntl}?text=${encodeURIComponent(text)}`;
+
+export const ROLE_LINE =
+  "I translate requirement-elicitation data into clear, consistent UML class diagrams, then build the frontend, backend and database schema that solve the frustration behind them — for my clients and for myself.";
+
+export const PROOF = [
+  { big: "BSc", small: "Software Engineering, Nile University of Nigeria (300 level)" },
+  { big: "4", small: "projects shipped, 3 of them live" },
+  { big: "Full stack", small: "React, Node.js / Express, Python, SQL" },
+  { big: "WAT", small: "Abuja, Nigeria · replies on WhatsApp and email" },
+];
+
+export type Project = {
+  slug: string;
+  title: string;
+  summary: string;
+  year: string | null;
+  tags: string[];
+  img: string;
+  imgW: number;
+  imgH: number;
+  repo: string;
+  live?: string;
+  /** Case-study fields: null shows a "To fill" placeholder on the project page. */
+  problem: string | null;
+  role: string | null;
+  built: string | null;
+  result: string | null;
+};
+
+export const PROJECTS: Project[] = [
+  {
+    slug: "the-tabloid",
+    title: "The Tabloid",
+    summary: "A notes app that actually keeps your notes: full create, read, update and delete, persisted on the server.",
+    year: "2025",
+    tags: ["React", "Node.js", "Express"],
+    img: "/images/tabloid.png",
+    imgW: 567,
+    imgH: 584,
+    repo: "https://github.com/TaigaRaider/Busybody",
+    live: "https://thetabloid.vercel.app",
+    problem: null,
+    role: null,
+    built: null,
+    result: null,
+  },
+  {
+    slug: "rainboard",
+    title: "RainBoard",
+    summary: "A weather dashboard that tells you, at a glance, whether today is a day to stay in.",
+    year: "2025",
+    tags: ["React", "CSS"],
+    img: "/images/rainboard.png",
+    imgW: 680,
+    imgH: 588,
+    repo: "https://github.com/TaigaRaider/RainBoard",
+    live: "https://rain-board-mauve.vercel.app/",
+    problem: null,
+    role: null,
+    built: null,
+    result: null,
+  },
+  {
+    slug: "campus-cup",
+    title: "Campus-Cup",
+    summary: "An intramural sports league manager built to raise student participation and trust in campus leagues.",
+    year: "2024",
+    tags: ["Python", "Textual"],
+    img: "/images/campus-cup.png",
+    imgW: 1913,
+    imgH: 945,
+    repo: "https://github.com/TaigaRaider/campus-cup",
+    problem: null,
+    role: null,
+    built: null,
+    result: null,
+  },
+  {
+    slug: "calc",
+    title: "Calc",
+    summary: "A calculator built to show students what the 'simple' prebuilt JavaScript modules are really doing.",
+    year: null,
+    tags: ["HTML", "CSS", "JavaScript"],
+    img: "/images/calculator.png",
+    imgW: 485,
+    imgH: 613,
+    repo: "https://github.com/TaigaRaider/CACA",
+    live: "https://cucurella.vercel.app",
+    problem: null,
+    role: null,
+    built: null,
+    result: null,
+  },
+];
+
+export const SERVICES = [
+  {
+    title: "Web apps and dashboards",
+    desc: "React and Next.js interfaces wired to your real data, built to work on the phone your customers already use.",
+    ask: "I need a web app or dashboard.",
+  },
+  {
+    title: "Backends, APIs and databases",
+    desc: "Node.js and Express APIs on a database schema designed from your requirements, not patched on later.",
+    ask: "I need a backend, API or database.",
+  },
+  {
+    title: "Requirements and system design",
+    desc: "I interview you and your users, then hand back UML class diagrams and a build plan you can check before any code is written.",
+    ask: "I need help turning requirements into a system design.",
+  },
+  {
+    title: "Voice-over and voice acting",
+    desc: "A second craft: voice for ads, characters and narration.",
+    ask: "I'd like to book you for a voice-over.",
+    href: "/voice",
+  },
+];
+
+export const PROCESS = [
+  { title: "Problem", desc: "We talk through what's frustrating you and who it affects. I write the requirements down in plain words you can correct." },
+  { title: "Model", desc: "I turn those requirements into UML class diagrams and a database schema, so we agree on the shape before building it." },
+  { title: "Build", desc: "Frontend, backend and database, shipped in small working pieces you can click through as they land." },
+  { title: "Peace", desc: "It's deployed, documented and handed over. You stop thinking about the problem." },
+];
+
+export const TIMELINE = [
+  { period: "Now", title: "Freelance full-stack engineer", note: "Building web systems for clients while completing a BSc in Software Engineering at Nile University of Nigeria." },
+  { period: "2025", title: "The Tabloid, RainBoard", note: "A persistent notes app and a live weather dashboard, both deployed on Vercel." },
+  { period: "2024", title: "Campus-Cup", note: "A terminal league manager in Python to make campus sports fairer and easier to join." },
+  { period: "Earlier", title: "Foundations", note: "JavaScript, HTML and CSS from first principles: building the small things properly." },
+];
+
+export const STACK = [
+  { group: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript", "HTML and CSS", "Accessible, responsive UI"] },
+  { group: "Backend", items: ["Node.js", "Express", "Python", "REST API design"] },
+  { group: "Data and design", items: ["SQL and data modelling", "UML class diagrams", "Requirements elicitation"] },
+  { group: "Shipping", items: ["Git and GitHub", "Vercel"] },
+];
+
+/** Only real, permitted quotes. The section is hidden while this is empty. */
+export const TESTIMONIALS: { quote: string; name: string; role: string }[] = [];
+
+export const VOICE = {
+  intro: "Alongside engineering, I work as a voice-over artist and voice actor.",
+  /** e.g. ["Radio and TV ads", "Animation characters", "Narration"]. null shows a placeholder. */
+  kinds: null as string[] | null,
+  /** Accents and languages. null shows a placeholder. */
+  range: null as string | null,
+  /** Demo reels: put MP3 files in /public/voice and list them here. */
+  reels: [] as { title: string; src: string }[],
+};
