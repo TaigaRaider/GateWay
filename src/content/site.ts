@@ -169,5 +169,5 @@ export const VOICE = {
   /** Accents and languages. null shows a placeholder. */
   range: null as string | null,
   /** Demo reels: put MP3 files in /public/voice and list them here. */
-  reels: [] as { title: string; src: string }[],
+  reels: [{ title: "Christmas jingle", src: "/voice/christmas-jingle.mp3" }] as { title: string; src: string }[],
 };
