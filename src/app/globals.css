@@ -292,3 +292,25 @@ html.js [data-reveal]:not(.in) { opacity: 0; transform: translate(-10px, -10px);
   .hero [data-enter] { animation: none; }
   html.js [data-reveal]:not(.in) { opacity: 1; transform: none; }
 }
+
+/* ─── Background: blueprint grid ───
+   A fine space-grey drafting grid (24px) with stronger lines every 120px and a faint
+   silver glow, fixed behind the page. One painted layer, no images, no animation. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 55% at 15% 0%, rgb(201 204 209 / 0.09), transparent 70%),
+    linear-gradient(rgb(59 62 68 / 0.55) 1px, transparent 1px) 0 0 / 120px 120px,
+    linear-gradient(90deg, rgb(59 62 68 / 0.55) 1px, transparent 1px) 0 0 / 120px 120px,
+    linear-gradient(rgb(59 62 68 / 0.22) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgb(59 62 68 / 0.22) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--paper);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 60%, rgb(0 0 0 / 0.55) 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 60%, rgb(0 0 0 / 0.55) 100%);
+}
+body { background: transparent; }
+html { background: var(--paper); }
