@@ -4,14 +4,15 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const LIMITS = { name: 120, email: 254, message: 5000 };
 
 export async function POST(req: Request) {
-  let body: { name?: unknown; email?: unknown; message?: unknown };
+  let body: { name?: unknown; email?: unknown; message?: unknown; need?: unknown };
   try {
     body = await req.json();
   } catch {
     return NextResponse.json({ ok: false, error: "invalid json" }, { status: 400 });
   }
 
-  const { name, email, message } = body ?? {};
+  const { name, email, message, need } = body ?? {};
+  const cleanNeed = typeof need === "string" ? need.trim().slice(0, 120) : "";
   if (typeof name !== "string" || typeof email !== "string" || typeof message !== "string") {
     return NextResponse.json({ ok: false, error: "missing fields" }, { status: 400 });
   }
@@ -35,7 +36,7 @@ export async function POST(req: Request) {
   }
 
   const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO ?? "adetunji.timothy@gmail.com";
+  const to = process.env.CONTACT_TO ?? "o.adetunjitimothy@gmail.com";
 
   // No provider configured — tell the client to fall back to mailto
   if (!apiKey) {
@@ -53,8 +54,8 @@ export async function POST(req: Request) {
         from: process.env.CONTACT_FROM ?? "Portfolio <onboarding@resend.dev>",
         to: [to],
         reply_to: cleanEmail,
-        subject: `Portfolio enquiry from ${cleanName}`,
-        text: `${cleanMessage}\n\n— ${cleanName} (${cleanEmail})`,
+        subject: `Project enquiry from ${cleanName}${cleanNeed ? ` · ${cleanNeed}` : ""}`,
+        text: `${cleanNeed ? `Need: ${cleanNeed}\n\n` : ""}${cleanMessage}\n\n— ${cleanName} (${cleanEmail})`,
       }),
     });
 

@@ -1,97 +1,31 @@
-"use client";
-
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import gsap from "gsap";
-
-const subscribe = () => () => {};
+/**
+ * Code-editor preloader. Pure CSS: it types three lines, then lifts away by itself,
+ * so it never traps the page even without JavaScript. An inline script in the layout
+ * adds `seen` to <html> on repeat visits in the same tab session, which hides it.
+ */
+const LINES = [
+  { n: 1, w: 34, html: '<span class="k">const</span> problem = <span class="k">await</span> <span class="f">listen</span>(you);' },
+  { n: 2, w: 27, html: '<span class="k">const</span> model = <span class="f">uml</span>(problem);' },
+  { n: 3, w: 31, html: '<span class="f">ship</span>(<span class="f">build</span>(model)); <span class="c">// → peace</span>' },
+];
 
 export default function Preloader() {
-  const [done, setDone] = useState(false);
-  const mounted = useSyncExternalStore(
-    subscribe,
-    () => true,
-    () => false,
-  );
-  const rootRef = useRef<HTMLDivElement>(null);
-  const countRef = useRef<HTMLSpanElement>(null);
-
-  useEffect(() => {
-    if (!mounted) return;
-
-    const calm =
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      document.documentElement.dataset.motion === "off";
-    // Skip entirely if seen this session or motion is off
-    if (calm || sessionStorage.getItem("gw-preloaded")) {
-      const frame = requestAnimationFrame(() => setDone(true));
-      return () => cancelAnimationFrame(frame);
-    }
-    sessionStorage.setItem("gw-preloaded", "1");
-
-    const obj = { v: 0 };
-    const tl = gsap.timeline({
-      onComplete: () => setDone(true),
-    });
-
-    tl.to(obj, {
-      v: 100,
-      duration: 1.3,
-      ease: "power2.inOut",
-      onUpdate: () => {
-        if (countRef.current)
-          countRef.current.textContent = String(Math.round(obj.v)).padStart(3, "0");
-      },
-    }).to(rootRef.current, {
-      yPercent: -100,
-      duration: 0.75,
-      ease: "power4.inOut",
-    });
-
-    return () => {
-      tl.kill();
-    };
-  }, [mounted]);
-
-  if (done || !mounted) return null;
-
   return (
-    <div
-      ref={rootRef}
-      aria-hidden
-      style={{
-        position: "fixed",
-        inset: 0,
-        zIndex: 1000,
-        background: "var(--bg-color)",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        gap: "1rem",
-      }}
-    >
-      <span
-        style={{
-          fontSize: "clamp(2rem, 8vw, 4rem)",
-          fontWeight: 900,
-          letterSpacing: "-0.03em",
-          color: "var(--primary-text-color)",
-          lineHeight: 1,
-        }}
-      >
-        GateWay<span style={{ color: "var(--accent-light)" }}>.</span>
-      </span>
-      <span
-        ref={countRef}
-        style={{
-          fontSize: "var(--text-xs)",
-          letterSpacing: "0.3em",
-          color: "var(--fg-color)",
-          fontFamily: "var(--font-mono), monospace",
-        }}
-      >
-        000
-      </span>
+    <div className="pre" aria-hidden="true">
+      <div className="pre-win">
+        <div className="pre-bar">
+          <i /><i /><i />
+          <span>gateway.ts</span>
+        </div>
+        <pre className="pre-code">
+          {LINES.map((l) => (
+            <span key={l.n} className="pre-line" style={{ "--i": l.n - 1, "--w": l.w } as React.CSSProperties}>
+              <b>{l.n}</b>
+              <code dangerouslySetInnerHTML={{ __html: l.html }} />
+            </span>
+          ))}
+        </pre>
+      </div>
     </div>
   );
 }
