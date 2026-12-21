@@ -54,7 +54,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
             </div>
           </div>
           <div className="card" style={{ overflow: "hidden" }}>
-            <Image src={p.img} alt={`Screenshot of ${p.title}`} width={p.imgW} height={p.imgH} sizes="(max-width: 960px) 100vw, 45vw" priority />
+            <Image src={p.img} alt={p.imgAlt} width={p.imgW} height={p.imgH} sizes="(max-width: 960px) 100vw, 45vw" priority />
           </div>
         </div>
         <p style={{ marginTop: "var(--s6)" }}>

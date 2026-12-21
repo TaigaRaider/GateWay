@@ -6,6 +6,8 @@ import {
   PERSON, PROCESS, PROJECTS, PROOF, ROLE_LINE, SERVICES, STACK, TESTIMONIALS, TIMELINE, whatsappLink,
 } from "@/content/site";
 
+const FEATURED = PROJECTS.find((p) => p.featured);
+
 function Head({ id, title, note }: { id: string; title: string; note?: string }) {
   return (
     <div className="head">
@@ -54,27 +56,43 @@ export default function Home() {
         ))}
       </section>
 
-      {/* Work */}
-      <section aria-labelledby="work">
-        <Head id="work" title="Selected work" note={`${PROJECTS.length} projects`} />
-        <div className="band"><div className="wrap">
-          <div className="work">
-            {PROJECTS.map((p) => (
-              <Link key={p.slug} href={`/work/${p.slug}`} className="card proj" data-reveal>
-                <div className="shot">
-                  <Image src={p.img} alt={`Screenshot of ${p.title}`} width={p.imgW} height={p.imgH} sizes="(max-width: 960px) 100vw, 50vw" />
-                </div>
-                <div className="body">
-                  <div className="meta"><span>{p.live ? "Live" : "Source on GitHub"}</span>{p.year && <span>{p.year}</span>}</div>
-                  <h3>{p.title}</h3>
-                  <p className="soft">{p.summary}</p>
-                  <ul className="tags" aria-label="Built with">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>
-                  <span className="more">Read the case study</span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div></div>
+      {/* Work: one project at full width, the rest in an uneven grid */}
+      <section className="works" aria-labelledby="work">
+        <div className="wrap"><h2 id="work">Selected work</h2></div>
+        {FEATURED && (
+          <Link href={`/work/${FEATURED.slug}`} className="feat">
+            <div className="feat-shots">
+              <Image className="feat-main" src={FEATURED.img} alt={FEATURED.imgAlt} width={FEATURED.imgW} height={FEATURED.imgH} sizes="100vw" />
+              {FEATURED.phoneImg && (
+                <Image className="feat-phone" src={FEATURED.phoneImg} alt={`${FEATURED.title} on a phone`} width={780} height={1688} sizes="(max-width: 760px) 34vw, 20vw" />
+              )}
+            </div>
+            <div className="feat-text">
+              <h3>{FEATURED.title}</h3>
+              <div>
+                <p>{FEATURED.summary}</p>
+                <ul className="tags" aria-label="Built with">{FEATURED.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+                <span className="more">Read the case study</span>
+              </div>
+            </div>
+          </Link>
+        )}
+        <div className="wrap work-rest">
+          {PROJECTS.filter((p) => p !== FEATURED).map((p) => (
+            <Link key={p.slug} href={`/work/${p.slug}`} className="card proj" data-reveal>
+              <div className="shot">
+                <Image src={p.img} alt={p.imgAlt} width={p.imgW} height={p.imgH} sizes="(max-width: 860px) 100vw, 60vw" />
+              </div>
+              <div className="body">
+                <div className="meta"><span>{p.live ? "Live" : "Source on GitHub"}</span>{p.year && <span>{p.year}</span>}</div>
+                <h3>{p.title}</h3>
+                <p className="soft">{p.summary}</p>
+                <ul className="tags" aria-label="Built with">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+                <span className="more">Read the case study</span>
+              </div>
+            </Link>
+          ))}
+        </div>
       </section>
 
       {/* Services */}

@@ -65,3 +65,36 @@
   .ptp-stage { padding-block: var(--s2) var(--s3); height: calc(100svh - 71px - 72px); gap: var(--s2); }
   .ptp-steps p { font-size: var(--t-base); }
 }
+
+/* ─── Selected work: one project at full width, then an uneven grid ─── */
+.works { padding-block: var(--s7); border-bottom: var(--rule) solid var(--ink); }
+.works > .wrap { max-width: none; }
+.works h2 { font-size: var(--t-2xl); margin-bottom: var(--s5); }
+.feat { display: block; text-decoration: none; }
+.feat-shots { position: relative; border-block: var(--rule) solid var(--ink); }
+.feat-main { width: 100%; height: auto; }
+.feat-phone {
+  position: absolute; right: var(--gutter); bottom: calc(var(--s6) * -1); width: clamp(110px, 19vw, 300px); height: auto;
+  border: var(--rule) solid var(--ink); box-shadow: var(--shadow) var(--shadow) 0 var(--grey);
+  transition: transform 260ms ease-out;
+}
+.feat:hover .feat-phone, .feat:focus-visible .feat-phone { transform: translateY(-16px); }
+.feat-text {
+  display: grid; gap: var(--s4); padding: var(--s5) var(--gutter) var(--s7);
+  padding-right: calc(var(--gutter) + clamp(110px, 19vw, 300px) + var(--s5));
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: start;
+}
+.feat-text h3 { font-size: calc(.5rem + 6vw); line-height: .9; letter-spacing: -0.03em; }
+.feat-text .tags { margin-block: var(--s2) var(--s3); }
+.feat .more, .proj .more { font-weight: 800; text-decoration: underline; }
+.work-rest { display: grid; gap: var(--s4); }
+@media (min-width: 861px) {
+  .work-rest { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); grid-template-rows: auto auto; }
+  .work-rest .proj:first-child { grid-row: 1 / 3; }
+  .work-rest .proj:first-child .shot { aspect-ratio: auto; flex: 1 1 0; }
+  .work-rest .proj:first-child .body { flex: none; }
+}
+@media (max-width: 860px) {
+  .feat-text { grid-template-columns: minmax(0, 1fr); padding: var(--s3) var(--gutter) var(--s6); gap: var(--s3); }
+  .feat-text h3 { font-size: calc(.5rem + 10vw); padding-right: calc(clamp(110px, 19vw, 300px) + var(--s2)); }
+}

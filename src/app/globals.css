@@ -129,7 +129,6 @@ p { max-width: 65ch; }
 @media (max-width: 960px) { .proof div { border-right: 0; border-bottom: 2px solid var(--ink); } .proof div:last-child { border-bottom: 0; } }
 
 /* ─── Work grid ─── */
-.work { display: grid; gap: var(--s5) var(--s4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
 .proj { display: flex; flex-direction: column; text-decoration: none; transition: transform 150ms ease-out, box-shadow 150ms ease-out; }
 .proj:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--grey); }
 .proj .shot { aspect-ratio: 16 / 10; overflow: hidden; border-bottom: var(--rule) solid var(--ink); background: var(--paper); }

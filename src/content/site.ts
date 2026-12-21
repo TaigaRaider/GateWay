@@ -39,6 +39,10 @@ export type Project = {
   img: string;
   imgW: number;
   imgH: number;
+  imgAlt: string;
+  /** The one full-width project. It also needs a phone screenshot (390 by 844 shape). */
+  featured?: boolean;
+  phoneImg?: string;
   repo: string;
   live?: string;
   /** Case-study fields: null shows a "To fill" placeholder on the project page. */
@@ -52,12 +56,15 @@ export const PROJECTS: Project[] = [
   {
     slug: "the-tabloid",
     title: "The Tabloid",
-    summary: "A notes app that actually keeps your notes: full create, read, update and delete, persisted on the server.",
+    summary: "An anonymous bulletin board: open and private rooms, @mentions, and notes that anyone can add a thought to.",
     year: "2025",
-    tags: ["React", "Node.js", "Express"],
-    img: "/images/tabloid.png",
-    imgW: 567,
-    imgH: 584,
+    tags: ["React", "Node.js", "Express", "SQLite"],
+    img: "/images/tabloid.webp",
+    imgW: 2400,
+    imgH: 1350,
+    imgAlt: "The Tabloid's open Lobby, with rooms on the left and coloured notes on the board",
+    phoneImg: "/images/tabloid-phone.webp",
+    featured: true,
     repo: "https://github.com/TaigaRaider/Busybody",
     live: "https://thetabloid.vercel.app",
     problem: null,
@@ -71,9 +78,10 @@ export const PROJECTS: Project[] = [
     summary: "A weather dashboard that tells you, at a glance, whether today is a day to stay in.",
     year: "2025",
     tags: ["React", "CSS"],
-    img: "/images/rainboard.png",
-    imgW: 680,
-    imgH: 588,
+    img: "/images/rainboard.webp",
+    imgW: 1520,
+    imgH: 1800,
+    imgAlt: "RainBoard showing 25 degrees and light rain in Abuja, with hourly weather below",
     repo: "https://github.com/TaigaRaider/RainBoard",
     live: "https://rain-board-mauve.vercel.app/",
     problem: null,
@@ -87,9 +95,10 @@ export const PROJECTS: Project[] = [
     summary: "An intramural sports league manager built to raise student participation and trust in campus leagues.",
     year: "2024",
     tags: ["Python", "Textual"],
-    img: "/images/campus-cup.png",
-    imgW: 1913,
-    imgH: 945,
+    img: "/images/campus-cup.webp",
+    imgW: 2000,
+    imgH: 1250,
+    imgAlt: "Class diagram of Campus-Cup: users, players and officials, and how teams, matches and leagues connect",
     repo: "https://github.com/TaigaRaider/campus-cup",
     problem: null,
     role: null,
@@ -102,9 +111,10 @@ export const PROJECTS: Project[] = [
     summary: "A calculator built to show students what the 'simple' prebuilt JavaScript modules are really doing.",
     year: null,
     tags: ["HTML", "CSS", "JavaScript"],
-    img: "/images/calculator.png",
-    imgW: 485,
-    imgH: 613,
+    img: "/images/calculator.webp",
+    imgW: 1920,
+    imgH: 1200,
+    imgAlt: "Calc working out 12 times (3 + 4) as 84",
     repo: "https://github.com/TaigaRaider/CACA",
     live: "https://cucurella.vercel.app",
     problem: null,
@@ -147,7 +157,7 @@ export const PROCESS = [
 
 export const TIMELINE = [
   { period: "Now", title: "Freelance full-stack engineer", note: "Building web systems for clients while completing a BSc in Software Engineering at Nile University of Nigeria." },
-  { period: "2025", title: "The Tabloid, RainBoard", note: "A persistent notes app and a live weather dashboard, both deployed on Vercel." },
+  { period: "2025", title: "The Tabloid, RainBoard", note: "An anonymous bulletin board and a live weather dashboard, both deployed on Vercel." },
   { period: "2024", title: "Campus-Cup", note: "A terminal league manager in Python to make campus sports fairer and easier to join." },
   { period: "Earlier", title: "Foundations", note: "JavaScript, HTML and CSS from first principles: building the small things properly." },
 ];
