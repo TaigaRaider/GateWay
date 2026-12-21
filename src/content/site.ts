@@ -85,7 +85,7 @@ export const PROJECTS: Project[] = [
     repo: "https://github.com/TaigaRaider/IAMS",
     live: "https://iams-kkf9.onrender.com/",
     problem: "Internships needed one place where students can apply and follow their status, and where teams can review every candidate.",
-    role: null,
+    role: "I built the backend: the Express API, the database, sign-in and file uploads. My teammate, olufiks on GitHub, built the frontend.",
     built: "Three connected dashboards. Applicants apply for roles and respond to offers. Admins review applications, schedule interviews and negotiate offers. Once a hire is confirmed, the applicant's account becomes an intern account, with an onboarding checklist, documents and tasks.",
     result: null,
   },
