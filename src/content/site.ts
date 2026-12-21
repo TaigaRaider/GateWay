@@ -25,7 +25,7 @@ export const ROLE_LINE =
 
 export const PROOF = [
   { big: "BSc", small: "Software Engineering, Nile University of Nigeria (300 level)" },
-  { big: "4", small: "projects shipped, 3 of them live" },
+  { big: "5", small: "projects shipped, 4 of them live" },
   { big: "Full stack", small: "React, Node.js / Express, Python, SQL" },
   { big: "WAT", small: "Abuja, Nigeria · replies on WhatsApp and email" },
 ];
@@ -49,7 +49,8 @@ export type Project = {
   problem: string | null;
   role: string | null;
   built: string | null;
-  result: string | null;
+  /** Leave `result` out to hide that section. */
+  result?: string | null;
 };
 
 export const PROJECTS: Project[] = [
@@ -68,8 +69,24 @@ export const PROJECTS: Project[] = [
     repo: "https://github.com/TaigaRaider/Busybody",
     live: "https://thetabloid.vercel.app",
     problem: "Anyone who wanted to explain something needed a space to do it anonymously, and to build on each other's ideas without putting their names to them.",
-    role: null,
+    role: "I built all of it myself, from the React frontend to the Express backend and the database.",
     built: "A shared board of notes, with an open Lobby plus public and private rooms. People post under a handle instead of their name, @mention each other, and add thoughts to other people's notes. Shared notes are protected too: once others have written on one, its author can't delete it until at least half of them agree.",
+  },
+  {
+    slug: "iams",
+    title: "IAMS",
+    summary: "An internship application and management system that follows a student from applying, through interviews and offers, to their first tasks as an intern.",
+    year: "2026",
+    tags: ["React", "Node.js", "Express", "SQLite"],
+    img: "/images/iams.webp",
+    imgW: 2016,
+    imgH: 1134,
+    imgAlt: "IAMS admin dashboard with sample data: application counts, recent applicants and applications by department",
+    repo: "https://github.com/TaigaRaider/IAMS",
+    live: "https://iams-kkf9.onrender.com/",
+    problem: "Internships needed one place where students can apply and follow their status, and where teams can review every candidate.",
+    role: null,
+    built: "Three connected dashboards. Applicants apply for roles and respond to offers. Admins review applications, schedule interviews and negotiate offers. Once a hire is confirmed, the applicant's account becomes an intern account, with an onboarding checklist, documents and tasks.",
     result: null,
   },
   {
@@ -157,6 +174,7 @@ export const PROCESS = [
 
 export const TIMELINE = [
   { period: "Now", title: "Freelance full-stack engineer", note: "Building web systems for clients while completing a BSc in Software Engineering at Nile University of Nigeria." },
+  { period: "2026", title: "IAMS", note: "An internship application and management system, from first application to onboarding." },
   { period: "2025", title: "The Tabloid, RainBoard", note: "An anonymous bulletin board and a live weather dashboard, both deployed on Vercel." },
   { period: "2024", title: "Campus-Cup", note: "A terminal league manager in Python to make campus sports fairer and easier to join." },
   { period: "Earlier", title: "Foundations", note: "JavaScript, HTML and CSS from first principles: building the small things properly." },
