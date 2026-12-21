@@ -67,9 +67,9 @@ export const PROJECTS: Project[] = [
     featured: true,
     repo: "https://github.com/TaigaRaider/Busybody",
     live: "https://thetabloid.vercel.app",
-    problem: null,
+    problem: "People needed a space where they could collaborate anonymously, sharing ideas and building on each other's without putting their names to them.",
     role: null,
-    built: null,
+    built: "A shared board of notes, with an open Lobby plus public and private rooms. People post under a handle instead of their name, @mention each other, and add thoughts to other people's notes. Shared notes are protected too: once others have written on one, its author can't delete it until at least half of them agree.",
     result: null,
   },
   {
