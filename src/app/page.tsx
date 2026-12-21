@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
+import ProblemToPeace from "@/components/ProblemToPeace";
 import {
   PERSON, PROCESS, PROJECTS, PROOF, ROLE_LINE, SERVICES, STACK, TESTIMONIALS, TIMELINE, whatsappLink,
 } from "@/content/site";
@@ -20,32 +21,31 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="band hero" aria-labelledby="hero-title">
+      <section className="band hero hero-full" aria-labelledby="hero-title">
         <div className="wrap">
-          <div>
-            {PERSON.available && (
-              <p className="status" data-enter style={{ "--d": 0 } as React.CSSProperties}><i aria-hidden /> Taking new projects</p>
-            )}
-            <p className="who" data-enter style={{ "--d": 1 } as React.CSSProperties}>{PERSON.name} · {PERSON.role}, {PERSON.city}</p>
-            <h1 id="hero-title" data-enter style={{ "--d": 2 } as React.CSSProperties}>From problem to peace.</h1>
-            <p className="lede" data-enter style={{ marginTop: "var(--s3)", "--d": 3 } as React.CSSProperties}>
+          <div className="top" data-enter style={{ "--d": 0 } as React.CSSProperties}>
+            <p className="who">{PERSON.name}, {PERSON.role.toLowerCase()} in {PERSON.city}</p>
+            {PERSON.available && <p className="status"><i aria-hidden /> Taking new projects</p>}
+          </div>
+          <h1 id="hero-title" data-enter style={{ "--d": 1 } as React.CSSProperties}>
+            <span>From </span><span>problem </span><span>to <b>peace.</b></span>
+          </h1>
+          <div className="foot-row" data-enter style={{ "--d": 2 } as React.CSSProperties}>
+            <p className="lede">
               Tell me what&apos;s frustrating you. I&apos;ll pin it down as clear requirements, model it, then build the
               software that fixes it: interface, API and database.
             </p>
-            <div className="acts" data-enter style={{ "--d": 4 } as React.CSSProperties}>
+            <div className="acts">
               <a className="btn" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
                 WhatsApp me your problem
               </a>
               <Link className="btn btn-plain" href="#work">See the work</Link>
             </div>
           </div>
-          <div className="pp" aria-label="How a project moves" data-enter style={{ "--d": 5 } as React.CSSProperties}>
-            <div><b>Problem</b><p>Scattered notes, a manual process, a tool nobody trusts.</p></div>
-            <span className="arrow" aria-hidden>→</span>
-            <div><b>Peace</b><p>One working system, modelled on paper first, shipped and handed over.</p></div>
-          </div>
         </div>
       </section>
+
+      <ProblemToPeace />
 
       {/* Proof strip */}
       <section className="proof" aria-label="Background">

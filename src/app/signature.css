@@ -1,0 +1,67 @@
+/* The header runs the full width, so it lines up with the headline and the scene. */
+.site-head .wrap { max-width: none; }
+
+/* ─── Hero: the headline fills the screen ───
+   Sized from the window but always partly in rem, so it still grows when someone enlarges text. */
+.hero.hero-full { padding-block: 0; }
+.hero-full .wrap {
+  max-width: none; min-height: calc(100svh - 71px); padding-block: var(--s4) var(--s5);
+  display: flex; flex-direction: column; justify-content: space-between; gap: var(--s4);
+}
+.hero-full .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s3); }
+.hero-full .who, .hero-full .status { margin: 0; }
+.hero-full h1 { max-width: none; font-size: calc(.5rem + min(12.6vw, 19.5svh)); line-height: .88; letter-spacing: -0.035em; margin-left: -0.04em; }
+.hero-full h1 span { display: block; }
+.hero-full h1 span:last-child { text-align: right; }
+.hero-full h1 b { font-weight: inherit; }
+.hero-full .foot-row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s4); }
+.hero-full .acts { margin-top: 0; }
+@media (max-width: 700px) {
+  .hero-full .wrap { min-height: calc(100svh - 71px - 72px); gap: var(--s3); padding-block: var(--s3); }
+  .hero-full h1 { font-size: calc(.5rem + min(16.4vw, 15svh)); }
+  .hero-full h1 b { display: block; text-align: left; }
+  .hero-full .who { font-size: var(--t-sm); }
+  .hero-full .top { gap: var(--s1); }
+}
+
+/* ─── Problem to peace: scroll scene ─── */
+.ptp { border-bottom: var(--rule) solid var(--ink); }
+.ptp-scene { display: none; height: 420vh; }
+.ptp-stage {
+  position: sticky; top: 71px; height: calc(100svh - 71px); overflow: hidden;
+  display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: var(--s3);
+  padding: var(--s4) var(--gutter);
+}
+.ptp-svg { width: 100%; height: 100%; min-height: 0; overflow: visible; font-family: var(--font); }
+.ptp-svg path { fill: none; stroke: var(--ink); stroke-width: 3; vector-effect: non-scaling-stroke; }
+.ptp-svg text { fill: var(--ink); font-weight: 500; }
+.ptp-svg .ptp-name { font-weight: 850; font-stretch: 125%; }
+.ptp-svg .ptp-note { font-weight: 800; font-size: 1.25em; fill: var(--signal); paint-order: stroke; stroke: var(--paper); stroke-width: .7em; stroke-linejoin: round; }
+.ptp-marks { font-size: .8em; }
+.ptp-paid { fill: var(--signal); opacity: var(--paid); }
+/* What sits on the silver "Paid" panel turns dark as the panel fills. */
+.ptp-svg .ptp-on-paid { stroke: color-mix(in srgb, var(--paper) calc(var(--paid) * 100%), var(--ink)); }
+.ptp-svg .ptp-last .ptp-name { fill: color-mix(in srgb, var(--paper) calc(var(--paid) * 100%), var(--ink)); }
+.ptp-tall { display: none; }
+
+.ptp-steps { list-style: none; display: grid; }
+.ptp-steps li { grid-area: 1 / 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s1) var(--s4); opacity: 0; transition: opacity 260ms ease-out; }
+.ptp-steps h3, .ptp-still h3 { font-size: var(--t-2xl); line-height: 1; }
+.ptp-steps p { font-size: var(--t-md); color: var(--soft); max-width: 44ch; }
+.ptp-scene[data-step="0"] li:nth-child(1), .ptp-scene[data-step="1"] li:nth-child(2), .ptp-scene[data-step="2"] li:nth-child(3) { opacity: 1; }
+
+/* Still version: no JavaScript, or reduced motion */
+.ptp-still { list-style: none; display: grid; gap: var(--s6) var(--s5); padding-block: var(--s7); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.ptp-still .ptp-svg { height: auto; margin-bottom: var(--s3); }
+.ptp-still h3 { font-size: var(--t-xl); margin-bottom: var(--s1); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js .ptp-scene { display: block; }
+  html.js .ptp-still { display: none; }
+}
+@media (max-width: 760px) {
+  .ptp-scene .ptp-wide { display: none; }
+  .ptp-scene .ptp-tall { display: block; }
+  .ptp-stage { padding-block: var(--s2) var(--s3); height: calc(100svh - 71px - 72px); gap: var(--s2); }
+  .ptp-steps p { font-size: var(--t-base); }
+}
