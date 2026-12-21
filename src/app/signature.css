@@ -98,3 +98,22 @@
   .feat-text { grid-template-columns: minmax(0, 1fr); padding: var(--s3) var(--gutter) var(--s6); gap: var(--s3); }
   .feat-text h3 { font-size: calc(.5rem + 10vw); padding-right: calc(clamp(110px, 19vw, 300px) + var(--s2)); }
 }
+
+/* ─── Press to hear me: the clip's waveform is the button ─── */
+.hear { border-bottom: var(--rule) solid var(--ink); padding: var(--s6) var(--gutter) var(--s5); }
+.hear-btn {
+  display: grid; gap: var(--s4); width: 100%; padding: 0; text-align: left; cursor: pointer;
+  background: none; border: 0; color: var(--ink); font-family: var(--font);
+}
+.hear-word { font-stretch: 125%; font-weight: 850; font-size: calc(.5rem + 5.6vw); line-height: 1; letter-spacing: -0.03em; }
+.hear-wave { position: relative; display: block; height: clamp(96px, 17vw, 240px); }
+.hear-wave svg { display: block; width: 100%; height: 100%; }
+.hear-wave > svg { fill: #5d6169; transition: fill 150ms ease-out; }
+.hear-btn:hover .hear-wave > svg { fill: var(--soft); }
+.hear-done { position: absolute; inset: 0; fill: var(--signal); clip-path: inset(0 calc(100% - var(--at)) 0 0); transition: clip-path 260ms linear; }
+.hear-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s1) var(--s4); margin-top: var(--s3); }
+.hear-foot a { font-weight: 800; }
+.hear-time { font-variant-numeric: tabular-nums; }
+.hear-err:not(:empty) { margin-top: var(--s2); font-weight: 700; }
+.hear-foot a, .hear-err a { text-decoration: underline; }
+.hear-btn:focus-visible { outline-offset: 10px; }

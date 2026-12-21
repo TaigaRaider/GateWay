@@ -180,4 +180,12 @@ export const VOICE = {
   range: null as string | null,
   /** Demo reels: put MP3 files in /public/voice and list them here. */
   reels: [{ title: "Christmas jingle", src: "/voice/christmas-jingle.mp3" }] as { title: string; src: string }[],
+  /** The clip behind "Press to hear me" on the home page. `wave` is the real loudness of the clip, 0 to 100. */
+  sample: {
+    title: "Christmas jingle",
+    src: "/voice/christmas-jingle.mp3",
+    seconds: 28,
+    // prettier-ignore
+    wave: [6, 18, 20, 22, 37, 60, 45, 49, 44, 38, 86, 15, 63, 62, 61, 30, 12, 12, 56, 77, 60, 58, 80, 65, 61, 69, 54, 100, 75, 80, 50, 21, 30, 78, 67, 70, 42, 87, 66, 85, 45, 64, 52, 34, 15, 27, 57, 72, 60, 55, 72, 87, 31, 19, 17, 32, 94, 67, 70, 54, 63, 20, 64, 61, 80, 59, 26, 20, 33, 53, 67, 60, 72, 52, 38, 84, 65, 54, 19, 23, 28, 33, 99, 93, 67, 24, 46, 63, 61, 66, 71, 65, 51, 36, 23, 15],
+  },
 };

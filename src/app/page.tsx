@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
+import HearMe from "@/components/HearMe";
 import ProblemToPeace from "@/components/ProblemToPeace";
 import {
   PERSON, PROCESS, PROJECTS, PROOF, ROLE_LINE, SERVICES, STACK, TESTIMONIALS, TIMELINE, whatsappLink,
@@ -94,6 +95,8 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <HearMe />
 
       {/* Services */}
       <section aria-labelledby="services">
