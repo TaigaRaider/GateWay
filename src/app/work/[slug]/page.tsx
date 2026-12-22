@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Todo from "@/components/Todo";
 import { PROJECTS, whatsappLink } from "@/content/site";
 
 export function generateStaticParams() {
@@ -21,12 +20,12 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
   const p = PROJECTS.find((x) => x.slug === slug);
   if (!p) notFound();
 
-  const rows: [string, string | null | undefined, string][] = [
-    ["The problem", p.problem, "What was frustrating, and for whom?"],
-    ["My role", p.role, "What did you do yourself: requirements, UML, frontend, backend, database?"],
-    ["What I built", p.built, "The key parts and one decision you'd defend."],
-    ["The result", p.result, "One real outcome: users, time saved, a grade, client feedback."],
-  ];
+  const rows = [
+    ["The problem", p.problem],
+    ["My role", p.role],
+    ["What I built", p.built],
+    ["The result", p.result],
+  ].filter(([, text]) => text);
 
   return (
     <article className="band">
@@ -40,14 +39,16 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
               {p.tags.map((t) => <li key={t}>{t}</li>)}
               {p.year && <li>{p.year}</li>}
             </ul>
-            <dl style={{ marginTop: "var(--s5)" }}>
-              {rows.filter(([, value]) => value !== undefined).map(([label, value, hint]) => (
-                <div key={label}>
-                  <dt>{label}</dt>
-                  <dd>{value ? <p>{value}</p> : <Todo>{hint}</Todo>}</dd>
-                </div>
-              ))}
-            </dl>
+            {rows.length > 0 && (
+              <dl style={{ marginTop: "var(--s5)" }}>
+                {rows.map(([label, text]) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd><p>{text}</p></dd>
+                  </div>
+                ))}
+              </dl>
+            )}
             <div className="links">
               {p.live && <a className="btn" href={p.live} target="_blank" rel="noopener noreferrer">Open the live site</a>}
               <a className="btn btn-plain" href={p.repo} target="_blank" rel="noopener noreferrer">View the code</a>

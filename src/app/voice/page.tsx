@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Todo from "@/components/Todo";
 import { PERSON, VOICE, whatsappLink } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -16,36 +15,32 @@ export default function Voice() {
         <p className="lede" style={{ marginTop: "var(--s2)" }}>{VOICE.intro}</p>
 
         <div className="cs" style={{ marginTop: "var(--s5)" }}>
-          <div className="reels">
-            <h2 style={{ fontSize: "var(--t-lg)" }}>Demo reels</h2>
-            {VOICE.reels.length > 0 ? (
-              VOICE.reels.map((r) => (
+          {VOICE.reels.length > 0 && (
+            <div className="reels">
+              <h2 style={{ fontSize: "var(--t-lg)" }}>Demo reels</h2>
+              {VOICE.reels.map((r) => (
                 <figure key={r.src} className="card">
                   <figcaption><strong>{r.title}</strong></figcaption>
                   <audio controls preload="none" src={r.src}>
                     <a href={r.src}>Download {r.title}</a>
                   </audio>
                 </figure>
-              ))
-            ) : (
-              <Todo>Demo reels as MP3 files (for example: commercial, character, narration).</Todo>
-            )}
-          </div>
+              ))}
+            </div>
+          )}
           <dl>
-            <div>
-              <dt>What I voice</dt>
-              <dd>
-                {VOICE.kinds ? (
-                  <ul className="tags" style={{ marginTop: "var(--s1)" }}>{VOICE.kinds.map((k) => <li key={k}>{k}</li>)}</ul>
-                ) : (
-                  <Todo>The kinds of voice work you take: ads, animation, narration, games, IVR.</Todo>
-                )}
-              </dd>
-            </div>
-            <div>
-              <dt>Range</dt>
-              <dd>{VOICE.range ? <p>{VOICE.range}</p> : <Todo>Accents and languages you work in.</Todo>}</dd>
-            </div>
+            {VOICE.kinds && (
+              <div>
+                <dt>What I voice</dt>
+                <dd><ul className="tags" style={{ marginTop: "var(--s1)" }}>{VOICE.kinds.map((k) => <li key={k}>{k}</li>)}</ul></dd>
+              </div>
+            )}
+            {VOICE.range && (
+              <div>
+                <dt>Range</dt>
+                <dd><p>{VOICE.range}</p></dd>
+              </div>
+            )}
             <div>
               <dt>Rates</dt>
               <dd><p>On request, depending on length and usage.</p></dd>
