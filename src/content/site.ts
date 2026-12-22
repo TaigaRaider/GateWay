@@ -1,6 +1,6 @@
 // All site copy and facts live here. Edit this file to update the site.
-// A field set to `null` renders as a visible "To fill" placeholder (or is hidden
-// where noted) — never replace one with a made-up fact.
+// A field set to `null` is still unknown, and its section stays hidden until it
+// has text. Never replace one with a made-up fact.
 
 export const PERSON = {
   name: "Adetunji Timothy Ojo",
@@ -45,12 +45,15 @@ export type Project = {
   phoneImg?: string;
   repo: string;
   live?: string;
-  /** Case-study fields: null shows a "To fill" placeholder on the project page. */
+  /** Case-study sections. A null section stays hidden until it has text. */
+  /** What was frustrating, and for whom? */
   problem: string | null;
+  /** What did you do yourself: requirements, UML, frontend, backend, database? */
   role: string | null;
+  /** The key parts, and one decision you'd defend. */
   built: string | null;
-  /** Leave `result` out to hide that section. */
-  result?: string | null;
+  /** One real outcome: users, time saved, a grade, client feedback. */
+  result: string | null;
 };
 
 export const PROJECTS: Project[] = [
@@ -71,6 +74,7 @@ export const PROJECTS: Project[] = [
     problem: "Anyone who wanted to explain something needed a space to do it anonymously, and to build on each other's ideas without putting their names to them.",
     role: "I built all of it myself, from the React frontend to the Express backend and the database.",
     built: "A shared board of notes, with an open Lobby plus public and private rooms. People post under a handle instead of their name, @mention each other, and add thoughts to other people's notes. Shared notes are protected too: once others have written on one, its author can't delete it until at least half of them agree.",
+    result: null,
   },
   {
     slug: "iams",
@@ -141,6 +145,9 @@ export const PROJECTS: Project[] = [
   },
 ];
 
+/** True once a project has any case-study text to read. */
+export const hasCaseStudy = (p: Project) => Boolean(p.problem || p.role || p.built || p.result);
+
 export const SERVICES = [
   {
     title: "Web apps and dashboards",
@@ -192,9 +199,9 @@ export const TESTIMONIALS: { quote: string; name: string; role: string }[] = [];
 
 export const VOICE = {
   intro: "Alongside engineering, I work as a voice-over artist and voice actor.",
-  /** e.g. ["Radio and TV ads", "Animation characters", "Narration"]. null shows a placeholder. */
+  /** e.g. ["Radio and TV ads", "Animation characters", "Narration"]. Hidden while null. */
   kinds: null as string[] | null,
-  /** Accents and languages. null shows a placeholder. */
+  /** Accents and languages. Hidden while null. */
   range: null as string | null,
   /** Demo reels: put MP3 files in /public/voice and list them here. */
   reels: [{ title: "Christmas jingle", src: "/voice/christmas-jingle.mp3" }] as { title: string; src: string }[],

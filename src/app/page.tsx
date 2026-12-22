@@ -4,7 +4,7 @@ import ContactForm from "@/components/ContactForm";
 import HearMe from "@/components/HearMe";
 import ProblemToPeace from "@/components/ProblemToPeace";
 import {
-  PERSON, PROCESS, PROJECTS, PROOF, ROLE_LINE, SERVICES, STACK, TESTIMONIALS, TIMELINE, whatsappLink,
+  hasCaseStudy, PERSON, PROCESS, PROJECTS, PROOF, ROLE_LINE, SERVICES, STACK, TESTIMONIALS, TIMELINE, whatsappLink,
 } from "@/content/site";
 
 const FEATURED = PROJECTS.find((p) => p.featured);
@@ -89,7 +89,7 @@ export default function Home() {
                 <h3>{p.title}</h3>
                 <p className="soft">{p.summary}</p>
                 <ul className="tags" aria-label="Built with">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>
-                <span className="more">Read the case study</span>
+                <span className="more">{hasCaseStudy(p) ? "Read the case study" : "See the project"}</span>
               </div>
             </Link>
           ))}

@@ -221,10 +221,6 @@ p { max-width: 65ch; }
 .reels figure { padding: var(--s3); }
 .reels audio { width: 100%; margin-top: var(--s2); }
 
-/* Placeholder for content the owner still has to supply. Remove by filling the data. */
-.todo { border: 2px dashed var(--ink); padding: var(--s2); font-size: var(--t-sm); font-weight: 600; background: repeating-linear-gradient(-45deg, transparent 0 10px, color-mix(in srgb, var(--grey) 45%, transparent) 10px 20px); }
-.todo::before { content: "To fill: "; font-weight: 900; }
-
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) {
