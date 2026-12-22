@@ -21,7 +21,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
   const p = PROJECTS.find((x) => x.slug === slug);
   if (!p) notFound();
 
-  const rows: [string, string | null, string][] = [
+  const rows: [string, string | null | undefined, string][] = [
     ["The problem", p.problem, "What was frustrating, and for whom?"],
     ["My role", p.role, "What did you do yourself: requirements, UML, frontend, backend, database?"],
     ["What I built", p.built, "The key parts and one decision you'd defend."],
@@ -41,7 +41,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
               {p.year && <li>{p.year}</li>}
             </ul>
             <dl style={{ marginTop: "var(--s5)" }}>
-              {rows.map(([label, value, hint]) => (
+              {rows.filter(([, value]) => value !== undefined).map(([label, value, hint]) => (
                 <div key={label}>
                   <dt>{label}</dt>
                   <dd>{value ? <p>{value}</p> : <Todo>{hint}</Todo>}</dd>
@@ -54,7 +54,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
             </div>
           </div>
           <div className="card" style={{ overflow: "hidden" }}>
-            <Image src={p.img} alt={`Screenshot of ${p.title}`} width={p.imgW} height={p.imgH} sizes="(max-width: 960px) 100vw, 45vw" priority />
+            <Image src={p.img} alt={p.imgAlt} width={p.imgW} height={p.imgH} sizes="(max-width: 960px) 100vw, 45vw" priority />
           </div>
         </div>
         <p style={{ marginTop: "var(--s6)" }}>

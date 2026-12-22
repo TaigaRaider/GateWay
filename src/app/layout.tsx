@@ -8,6 +8,7 @@ import ActionBar from "@/components/ActionBar";
 import Preloader from "@/components/Preloader";
 import Reveal from "@/components/Reveal";
 import "./globals.css";
+import "./signature.css";
 
 const archivo = Archivo({
   variable: "--font-archivo",
