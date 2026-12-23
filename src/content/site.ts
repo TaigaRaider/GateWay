@@ -63,7 +63,7 @@ export const PROJECTS: Project[] = [
     slug: "the-tabloid",
     title: "The Tabloid",
     summary: "An anonymous bulletin board: open and private rooms, @mentions, and notes that anyone can add a thought to.",
-    year: "2025",
+    year: "2026",
     tags: ["React", "Node.js", "Express", "SQLite"],
     img: "/images/tabloid.webp",
     imgW: 2400,
@@ -100,7 +100,7 @@ export const PROJECTS: Project[] = [
     slug: "rainboard",
     title: "RainBoard",
     summary: "A weather dashboard that tells you, at a glance, whether today is a day to stay in.",
-    year: "2025",
+    year: "2026",
     tags: ["React", "CSS"],
     img: "/images/rainboard.webp",
     imgW: 1520,
@@ -117,7 +117,7 @@ export const PROJECTS: Project[] = [
     slug: "campus-cup",
     title: "Campus-Cup",
     summary: "An intramural sports league manager built to raise student participation and trust in campus leagues.",
-    year: "2024",
+    year: "2026",
     tags: ["Python", "Textual"],
     img: "/images/campus-cup-classes.webp",
     imgW: 2000,
@@ -184,9 +184,7 @@ export const PROCESS = [
 
 export const TIMELINE = [
   { period: "Now", title: "Freelance full-stack engineer", note: "Building web systems for clients while completing a BSc in Software Engineering at Nile University of Nigeria." },
-  { period: "2026", title: "IAMS", note: "An internship application and management system, from first application to onboarding." },
-  { period: "2025", title: "The Tabloid, RainBoard", note: "An anonymous bulletin board and a live weather dashboard, both deployed on Vercel." },
-  { period: "2024", title: "Campus-Cup", note: "A terminal league manager in Python to make campus sports fairer and easier to join." },
+  { period: "2026", title: "IAMS, The Tabloid, RainBoard and Campus-Cup", note: "An internship management system, an anonymous bulletin board, a live weather dashboard and a campus sports league manager." },
   { period: "Earlier", title: "Foundations", note: "JavaScript, HTML and CSS from first principles: building the small things properly." },
 ];
 
