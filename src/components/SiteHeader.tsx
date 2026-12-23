@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { PERSON, whatsappLink } from "@/content/site";
@@ -25,7 +26,7 @@ export default function SiteHeader() {
     <header className="site-head">
       <div className="wrap">
         <Link href="/" className="mark" onClick={() => setOpen(false)}>
-          GateWay
+          <Image src="/images/logo-ato.png" alt="Adetunji Timothy Ojo, home" width={52} height={52} loading="eager" />
         </Link>
         <button
           type="button"
