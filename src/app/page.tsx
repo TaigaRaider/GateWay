@@ -11,7 +11,7 @@ const FEATURED = PROJECTS.find((p) => p.featured);
 
 function Head({ id, title, note }: { id: string; title: string; note?: string }) {
   return (
-    <div className="head">
+    <div className="head" data-reveal="wipe">
       <div className="wrap">
         <h2 id={id}>{title}</h2>
         {note && <span>{note}</span>}
@@ -62,7 +62,7 @@ export default function Home() {
         <div className="wrap"><h2 id="work">Selected work</h2></div>
         {FEATURED && (
           <Link href={`/work/${FEATURED.slug}`} className="feat">
-            <div className="feat-shots">
+            <div className="feat-shots" data-reveal="drop">
               <Image className="feat-main" src={FEATURED.img} alt={FEATURED.imgAlt} width={FEATURED.imgW} height={FEATURED.imgH} sizes="100vw" />
               {FEATURED.phoneImg && (
                 <Image className="feat-phone" src={FEATURED.phoneImg} alt={`${FEATURED.title} on a phone`} width={780} height={1688} sizes="(max-width: 760px) 34vw, 20vw" />
@@ -136,7 +136,7 @@ export default function Home() {
         <Head id="about" title="About me" />
         <div className="band"><div className="wrap">
           <div className="about">
-            <Image className="portrait" src="/images/portrait.webp" alt="Adetunji Timothy Ojo in a striped cap and a pinstriped top, looking into the camera" width={883} height={1104} sizes="(max-width: 860px) 90vw, 420px" />
+            <Image className="portrait" data-reveal="drop" src="/images/portrait.webp" alt="Adetunji Timothy Ojo in a striped cap and a pinstriped top, looking into the camera" width={883} height={1104} sizes="(max-width: 860px) 90vw, 420px" />
             <div className="about-text">
               <p className="quote-line">{ROLE_LINE}</p>
               <p className="soft">
@@ -184,7 +184,7 @@ export default function Home() {
             ))}
           </ol>
 
-          <p className="shalom">Let&apos;s make peace out of your problem. <span>Shalom.</span></p>
+          <p className="shalom"><span>Let&apos;s make peace out of your problem. Shalom.</span></p>
         </div></div>
       </section>
 

@@ -3,7 +3,7 @@
 
 /* ─── Hero: the headline fills the screen ───
    Sized from the window but always partly in rem, so it still grows when someone enlarges text. */
-.hero.hero-full { padding-block: 0; }
+.hero.hero-full { padding-block: 0; overflow: clip; }
 .hero-full .wrap {
   max-width: none; min-height: calc(100svh - 71px); padding-block: var(--s4) var(--s5);
   display: flex; flex-direction: column; justify-content: space-between; gap: var(--s4);
@@ -76,8 +76,9 @@
 .feat-phone {
   position: absolute; right: var(--gutter); bottom: calc(var(--s6) * -1); width: clamp(110px, 19vw, 300px); height: auto;
   border: var(--rule) solid var(--ink); box-shadow: var(--shadow) var(--shadow) 0 var(--grey);
-  transition: transform 260ms ease-out;
 }
+html.js .feat-shots:not(.in) .feat-phone { transform: translateY(120px); }
+.feat-shots .feat-phone { transition: transform 700ms cubic-bezier(.2, .8, .2, 1); }
 .feat:hover .feat-phone, .feat:focus-visible .feat-phone { transform: translateY(-16px); }
 .feat-text {
   display: grid; gap: var(--s4); padding: var(--s5) var(--gutter) var(--s7);
