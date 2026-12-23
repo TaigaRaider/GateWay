@@ -45,6 +45,8 @@ export type Project = {
   phoneImg?: string;
   repo: string;
   live?: string;
+  /** Short note under the live-site button, such as a slow start. */
+  liveNote?: string;
   /** Case-study sections. A null section stays hidden until it has text. */
   /** What was frustrating, and for whom? */
   problem: string | null;
@@ -88,8 +90,9 @@ export const PROJECTS: Project[] = [
     imgAlt: "IAMS admin dashboard with sample data: application counts, recent applicants and applications by department",
     repo: "https://github.com/TaigaRaider/IAMS",
     live: "https://iams-kkf9.onrender.com/",
+    liveNote: "The live site may take a minute or two to wake up.",
     problem: "Internships needed one place where students can apply and follow their status, and where teams can review every candidate.",
-    role: "I built the backend: the Express API, the database, sign-in and file uploads. My teammate, olufiks on GitHub, built the frontend.",
+    role: "I built the backend: the Express API, the database, sign-in and file uploads. My teammate, Olufikayo Sharon Amos, built the frontend.",
     built: "Three connected dashboards. Applicants apply for roles and respond to offers. Admins review applications, schedule interviews and negotiate offers. Once a hire is confirmed, the applicant's account becomes an intern account, with an onboarding checklist, documents and tasks.",
     result: null,
   },
@@ -105,9 +108,9 @@ export const PROJECTS: Project[] = [
     imgAlt: "RainBoard showing 25 degrees and light rain in Abuja, with hourly weather below",
     repo: "https://github.com/TaigaRaider/RainBoard",
     live: "https://rain-board-mauve.vercel.app/",
-    problem: null,
-    role: null,
-    built: null,
+    problem: "Checking the weather had too much friction. I wanted the answer on one screen, as soon as you search for a city.",
+    role: "I built everything on top of a weather API: the data fetching, the interface and the design.",
+    built: "One dashboard with the current conditions, an hourly forecast and the days ahead. You can switch units, and it remembers your recent cities. The background colours change with the weather, so you get a feel for the day before you read a number.",
     result: null,
   },
   {
@@ -116,20 +119,20 @@ export const PROJECTS: Project[] = [
     summary: "An intramural sports league manager built to raise student participation and trust in campus leagues.",
     year: "2024",
     tags: ["Python", "Textual"],
-    img: "/images/campus-cup.webp",
+    img: "/images/campus-cup-classes.webp",
     imgW: 2000,
     imgH: 1250,
     imgAlt: "Class diagram of Campus-Cup: users, players and officials, and how teams, matches and leagues connect",
     repo: "https://github.com/TaigaRaider/campus-cup",
-    problem: null,
-    role: null,
-    built: null,
+    problem: "Campus sport had no single home. This school project set out to be a hub for everything about campus sports, from managing activities to the discussion around them.",
+    role: "I translated UML diagrams and user interview data into Python classes with their own attributes and methods, then designed the interface that runs on them.",
+    built: "An object-oriented model of players, officials, teams, leagues and matches, and a terminal interface made with Textual. People can sign in, browse leagues, teams and matches, and open each one for its details.",
     result: null,
   },
   {
     slug: "calc",
     title: "Calc",
-    summary: "A calculator built to show students what the 'simple' prebuilt JavaScript modules are really doing.",
+    summary: "An online scientific calculator, and my first step into JavaScript and web development.",
     year: null,
     tags: ["HTML", "CSS", "JavaScript"],
     img: "/images/calculator.webp",
@@ -138,9 +141,9 @@ export const PROJECTS: Project[] = [
     imgAlt: "Calc working out 12 times (3 + 4) as 84",
     repo: "https://github.com/TaigaRaider/CACA",
     live: "https://cucurella.vercel.app",
-    problem: null,
-    role: null,
-    built: null,
+    problem: "I was new to JavaScript and wanted a real project to sharpen my skills on, not only exercises.",
+    role: "I built it as my entry into JavaScript and web development.",
+    built: "A calculator that runs in the browser, with brackets, powers, square roots, logarithms and trigonometry in degrees. It replaces a repeated operator instead of stacking it, and shows a clear message when a sum doesn't make sense.",
     result: null,
   },
 ];

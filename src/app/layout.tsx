@@ -31,12 +31,12 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_NG",
     url: SITE_URL,
-    siteName: "GateWay",
+    siteName: PERSON.name,
     title: TITLE,
     description: DESCRIPTION,
-    images: [{ url: "/opengraph.png", width: 1200, height: 630, alt: PERSON.name }],
+    images: [{ url: "/share.png", width: 1200, height: 630, alt: PERSON.name }],
   },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/opengraph.png"] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/share.png"] },
   robots: { index: true, follow: true },
 };
 

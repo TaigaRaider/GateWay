@@ -134,19 +134,57 @@ export default function Home() {
       {/* About */}
       <section aria-labelledby="about">
         <Head id="about" title="About me" />
-        <div className="band"><div className="wrap about">
-          <div>
-            <p className="quote-line">{ROLE_LINE}</p>
-            <p className="soft" style={{ marginTop: "var(--s3)" }}>
-              I&apos;m a Software Engineering student at Nile University of Nigeria and a freelance engineer in Abuja.
-              I start every job on paper, because most bugs are cheaper to fix as a box on a diagram than as a line of code.
-            </p>
+        <div className="band"><div className="wrap">
+          <div className="about">
+            <Image className="portrait" src="/images/portrait.webp" alt="Adetunji Timothy Ojo in a striped cap and a pinstriped top, looking into the camera" width={883} height={1104} sizes="(max-width: 860px) 90vw, 420px" />
+            <div className="about-text">
+              <p className="quote-line">{ROLE_LINE}</p>
+              <p className="soft">
+                I&apos;m a Software Engineering student at Nile University of Nigeria and a freelance engineer in Abuja.
+                I start every job on paper, because most bugs are cheaper to fix as a box on a diagram than as a line of code.
+              </p>
+              <p>
+                I&apos;m proactive, creative, motivated, disciplined and, last but not least, solution-oriented.
+                I&apos;m a disciple of Christ, and I disciple others in His light.
+              </p>
+            </div>
           </div>
+
+          <div className="stories">
+            <div data-reveal>
+              <h3>Why software?</h3>
+              <p>
+                I love to imagine, to ponder and to think, and I also love tech. Ever since I was young, I&apos;ve watched
+                phone reviews and teardowns. Software is just the starting point: I apply my understanding of programming
+                languages and computer logic to engineer solutions to everyday problems, and even niche needs, on my
+                journey into true full-stack engineering.
+              </p>
+            </div>
+            <div data-reveal>
+              <h3>Why voice acting?</h3>
+              <p>
+                My love for imagining meant I loved playing with my toys. The joy of giving each one its own voice and
+                character made me love voice acting. It may sound childish, but I&apos;ve started to embrace that my voice
+                is a gift from God, and I&apos;m not about to bury my talent.
+              </p>
+            </div>
+            <div data-reveal>
+              <h3>Beyond work</h3>
+              <p>
+                You&apos;d think a developer would have no life outside designing, coding and debugging. Well, I break
+                chains. I love racing, art, perfumery and photography, especially cloud photography. I love worshipping
+                my God, Yahweh (<bdi lang="he" dir="rtl">יהוה</bdi>), and spending quality time with my friends.
+              </p>
+            </div>
+          </div>
+
           <ol className="tl" aria-label="Timeline">
             {TIMELINE.map((t) => (
               <li key={t.period} data-reveal><b>{t.period}</b><div><strong>{t.title}</strong><p>{t.note}</p></div></li>
             ))}
           </ol>
+
+          <p className="shalom">Let&apos;s make peace out of your problem. <span>Shalom.</span></p>
         </div></div>
       </section>
 
