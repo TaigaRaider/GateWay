@@ -64,7 +64,7 @@ const personJsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-NG" className={archivo.variable} suppressHydrationWarning>
+    <html lang="en-NG" data-scroll-behavior="smooth" className={archivo.variable} suppressHydrationWarning>
       <head>
         {/* Runs before paint: enables scroll reveal and skips the preloader on repeat visits. */}
         <script dangerouslySetInnerHTML={{ __html: BOOT }} />
