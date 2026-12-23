@@ -53,6 +53,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
               {p.live && <a className="btn" href={p.live} target="_blank" rel="noopener noreferrer">Open the live site</a>}
               <a className="btn btn-plain" href={p.repo} target="_blank" rel="noopener noreferrer">View the code</a>
             </div>
+            {p.liveNote && <p className="soft" style={{ marginTop: "var(--s2)" }}>{p.liveNote}</p>}
           </div>
           <div className="card" style={{ overflow: "hidden" }}>
             <Image src={p.img} alt={p.imgAlt} width={p.imgW} height={p.imgH} sizes="(max-width: 960px) 100vw, 45vw" priority />
