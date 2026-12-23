@@ -119,7 +119,7 @@ export const PROJECTS: Project[] = [
     summary: "An intramural sports league manager built to raise student participation and trust in campus leagues.",
     year: "2024",
     tags: ["Python", "Textual"],
-    img: "/images/campus-cup.webp",
+    img: "/images/campus-cup-classes.webp",
     imgW: 2000,
     imgH: 1250,
     imgAlt: "Class diagram of Campus-Cup: users, players and officials, and how teams, matches and leagues connect",
