@@ -36,7 +36,7 @@ export default function Home() {
           <div className="foot-row" data-enter style={{ "--d": 2 } as React.CSSProperties}>
             <p className="lede">
               Tell me what&apos;s frustrating you. I&apos;ll pin it down as clear requirements, model it, then build the
-              software that fixes it: interface, API and database.
+              web or mobile app that fixes it: interface, API and database.
             </p>
             <div className="acts">
               <a className="btn" href={whatsappLink()} target="_blank" rel="noopener noreferrer">

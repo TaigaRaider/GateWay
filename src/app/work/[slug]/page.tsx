@@ -51,7 +51,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
             )}
             <div className="links">
               {p.live && <a className="btn" href={p.live} target="_blank" rel="noopener noreferrer">Open the live site</a>}
-              <a className="btn btn-plain" href={p.repo} target="_blank" rel="noopener noreferrer">View the code</a>
+              {p.repo && <a className="btn btn-plain" href={p.repo} target="_blank" rel="noopener noreferrer">View the code</a>}
             </div>
             {p.liveNote && <p className="soft" style={{ marginTop: "var(--s2)" }}>{p.liveNote}</p>}
           </div>

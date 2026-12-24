@@ -2,7 +2,7 @@
 
 Personal site for **Adetunji Timothy Ojo**, full-stack engineer and voice-over artist in Abuja. A minimal neo-brutalist ("Spec sheet") site built with Next.js 16 and React 19, framed around one idea: from problem to peace.
 
-Live: [gate-way-one.vercel.app](https://gate-way-one.vercel.app)
+Live: [adetunjiojo.vercel.app](https://adetunjiojo.vercel.app)
 
 ## Stack
 
