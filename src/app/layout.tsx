@@ -19,7 +19,7 @@ const archivo = Archivo({
 
 const TITLE = `${PERSON.name} · Full-stack engineer in Abuja`;
 const DESCRIPTION =
-  "Full-stack engineer in Abuja. I turn the problem that's frustrating you into clear requirements, UML models and working software: interface, API and database. Also a voice-over artist.";
+  "Full-stack engineer in Abuja. I turn the problem that's frustrating you into clear requirements, UML models and working web and mobile apps: interface, API and database. Also a voice-over artist.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -58,7 +58,7 @@ const personJsonLd = {
   telephone: `+${PERSON.whatsappIntl}`,
   address: { "@type": "PostalAddress", addressLocality: PERSON.city, addressCountry: "NG" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Nile University of Nigeria" },
-  knowsAbout: STACK.flatMap((g) => g.items),
+  knowsAbout: STACK.flatMap((g) => g.items).filter((item, i, all) => all.indexOf(item) === i),
   sameAs: [PERSON.github, PERSON.linkedin],
 };
 

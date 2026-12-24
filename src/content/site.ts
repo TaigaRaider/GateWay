@@ -158,6 +158,11 @@ export const SERVICES = [
     ask: "I need a web app or dashboard.",
   },
   {
+    title: "Cross-platform mobile apps",
+    desc: "One app for Android and iPhone from a single C# codebase, built with .NET MAUI and XAML.",
+    ask: "I need a mobile app.",
+  },
+  {
     title: "Backends, APIs and databases",
     desc: "Node.js and Express APIs on a database schema designed from your requirements, not patched on later.",
     ask: "I need a backend, API or database.",
@@ -183,16 +188,18 @@ export const PROCESS = [
 ];
 
 export const TIMELINE = [
-  { period: "Now", title: "Freelance full-stack engineer", note: "Building web systems for clients while completing a BSc in Software Engineering at Nile University of Nigeria." },
+  { period: "Now", title: "Freelance full-stack engineer", note: "Building web systems for clients while completing a BSc in Software Engineering at Nile University of Nigeria. Also studying machine learning, starting with linear and logistic regression." },
   { period: "2026", title: "IAMS, The Tabloid, RainBoard and Campus-Cup", note: "An internship management system, an anonymous bulletin board, a live weather dashboard and a campus sports league manager." },
   { period: "Earlier", title: "Foundations", note: "JavaScript, HTML and CSS from first principles: building the small things properly." },
 ];
 
 export const STACK = [
   { group: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript", "HTML and CSS", "Accessible, responsive UI"] },
+  { group: "Mobile", items: [".NET MAUI", "XAML", "C#"] },
   { group: "Backend", items: ["Node.js", "Express", "Python", "REST API design"] },
   { group: "Data and design", items: ["SQL and data modelling", "UML class diagrams", "Requirements elicitation"] },
   { group: "Shipping", items: ["Git and GitHub", "Vercel"] },
+  { group: "Studying: machine learning", items: ["Linear and logistic regression", "Python", "scikit-learn", "NumPy", "pandas"] },
 ];
 
 /** Only real, permitted quotes. The section is hidden while this is empty. */

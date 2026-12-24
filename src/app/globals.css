@@ -170,7 +170,14 @@ p { max-width: 65ch; }
 .svc article:last-child { border-right: 0; }
 .svc .price { font-weight: 700; font-size: var(--t-sm); }
 .svc a { margin-top: auto; font-weight: 800; }
-@media (max-width: 1100px) { .svc article { border-right: 0; border-bottom: var(--rule) solid var(--ink); } .svc article:last-child { border-bottom: 0; } }
+/* Five services: three across, then two */
+@media (min-width: 1101px) {
+  .svc { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .svc article { grid-column: span 2; }
+  .svc article:nth-child(3) { border-right: 0; }
+  .svc article:nth-child(n + 4) { grid-column: span 3; border-top: var(--rule) solid var(--ink); }
+}
+@media (max-width: 1100px) { .svc { grid-template-columns: minmax(0, 1fr); } .svc article { border-right: 0; border-bottom: var(--rule) solid var(--ink); } .svc article:last-child { border-bottom: 0; } }
 
 /* ─── Process ─── */
 .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 0; list-style: none; counter-reset: step; }
@@ -195,7 +202,7 @@ p { max-width: 65ch; }
 .tl p { font-size: var(--t-sm); color: var(--soft); margin-top: 4px; }
 
 /* ─── Stack ─── */
-.stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: var(--s4); }
+.stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--s5) var(--s4); }
 .stack ul { list-style: none; display: grid; gap: 6px; }
 
 /* ─── Testimonials ─── */
