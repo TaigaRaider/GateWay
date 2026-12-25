@@ -59,8 +59,18 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
             </div>}
             {p.liveNote && <p className="soft" style={{ marginTop: "var(--s2)" }}>{p.liveNote}</p>}
           </div>
-          <div className="card" style={{ overflow: "hidden" }}>
-            <Image src={p.img} alt={p.imgAlt} width={p.imgW} height={p.imgH} sizes="(max-width: 960px) 100vw, 45vw" priority />
+          <div>
+            <div className="card" style={{ overflow: "hidden" }}>
+              <Image src={p.img} alt={p.imgAlt} width={p.imgW} height={p.imgH} sizes="(max-width: 960px) 100vw, 45vw" priority />
+            </div>
+            {p.more && (
+              <figure style={{ marginTop: "var(--s4)" }}>
+                <div className="card" style={{ overflow: "hidden" }}>
+                  <Image src={p.more.img} alt={p.more.imgAlt} width={p.more.imgW} height={p.more.imgH} sizes="(max-width: 960px) 100vw, 45vw" />
+                </div>
+                <figcaption className="soft" style={{ marginTop: "var(--s2)" }}>{p.more.caption}</figcaption>
+              </figure>
+            )}
           </div>
         </div>
         <p style={{ marginTop: "var(--s6)" }}>

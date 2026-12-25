@@ -47,6 +47,8 @@ export type Project = {
   /** The one full-width project. It also needs a phone screenshot (390 by 844 shape). */
   featured?: boolean;
   phoneImg?: string;
+  /** A second picture, shown below the first on the case-study page only. */
+  more?: { img: string; imgW: number; imgH: number; imgAlt: string; caption: string };
   /** Leave out while the repository is private: visitors would only see an error. */
   repo?: string;
   live?: string;
@@ -116,7 +118,7 @@ export const PROJECTS: Project[] = [
     problem: "Internships needed one place where students can apply and follow their status, and where teams can review every candidate.",
     role: "I built the backend: the Express API, the database, sign-in and file uploads. My teammate, Olufikayo Sharon Amos, built the frontend.",
     built: "Three connected dashboards. Applicants apply for roles and respond to offers. Admins review applications, schedule interviews and negotiate offers. Once a hire is confirmed, the applicant's account becomes an intern account, with an onboarding checklist, documents and tasks.",
-    result: null,
+    result: "Crown Interactive will soon start using IAMS to manage its internships.",
   },
   {
     slug: "rainboard",
@@ -143,10 +145,17 @@ export const PROJECTS: Project[] = [
     summary: "An intramural sports league manager built to raise student participation and trust in campus leagues.",
     year: "2026",
     tags: ["Python", "Textual"],
-    img: "/images/campus-cup-classes.webp",
+    img: "/images/campus-cup-dashboard.webp",
     imgW: 2000,
-    imgH: 1250,
-    imgAlt: "Class diagram of Campus-Cup: users, players and officials, and how teams, matches and leagues connect",
+    imgH: 1261,
+    imgAlt: "Campus-Cup's admin dashboard in the terminal with demo data: totals for users, teams, leagues and matches, and a table of recent matches",
+    more: {
+      img: "/images/campus-cup-classes.webp",
+      imgW: 2000,
+      imgH: 1250,
+      imgAlt: "Class diagram of Campus-Cup: users, players and officials, and how teams, matches and leagues connect",
+      caption: "Class diagram: how the people, teams, matches and leagues connect.",
+    },
     repo: "https://github.com/TaigaRaider/campus-cup",
     problem: "Campus sport had no single home. This school project set out to be a hub for everything about campus sports, from managing activities to the discussion around them.",
     role: "I translated UML diagrams and user interview data into Python classes with their own attributes and methods, then designed the interface that runs on them.",
