@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo } from "next/font/google";
 import { SITE_URL } from "@/lib/site";
+import { pageMetadata } from "@/lib/metadata";
 import { PERSON, STACK } from "@/content/site";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
@@ -17,26 +18,15 @@ const archivo = Archivo({
   display: "swap",
 });
 
-const TITLE = `${PERSON.name} · Full-stack engineer in Abuja`;
+const TITLE = `${PERSON.name} · Web and mobile developer, ${PERSON.city}`;
 const DESCRIPTION =
-  "Full-stack engineer in Abuja. I turn the problem that's frustrating you into clear requirements, UML models and working web and mobile apps: interface, API and database. Also a voice-over artist.";
+  "Web and mobile app developer in Abuja, Nigeria. I turn the problem that's frustrating you into clear requirements, then a working app. Also a voice-over artist.";
 
 export const metadata: Metadata = {
+  ...pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/" }),
   metadataBase: new URL(SITE_URL),
   title: { default: TITLE, template: `%s · ${PERSON.name}` },
-  description: DESCRIPTION,
   authors: [{ name: PERSON.name }],
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    locale: "en_NG",
-    url: SITE_URL,
-    siteName: PERSON.name,
-    title: TITLE,
-    description: DESCRIPTION,
-    images: [{ url: "/share.png", width: 1200, height: 630, alt: PERSON.name }],
-  },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/share.png"] },
   robots: { index: true, follow: true },
 };
 
@@ -52,6 +42,7 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: PERSON.name,
+  alternateName: PERSON.alternateName,
   jobTitle: "Full-stack engineer",
   url: SITE_URL,
   email: `mailto:${PERSON.email}`,

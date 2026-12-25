@@ -6,8 +6,18 @@ import ProblemToPeace from "@/components/ProblemToPeace";
 import {
   hasCaseStudy, PERSON, PROCESS, PROJECTS, PROOF, ROLE_LINE, SERVICES, STACK, TESTIMONIALS, TIMELINE, whatsappLink,
 } from "@/content/site";
+import { SITE_URL } from "@/lib/site";
 
 const FEATURED = PROJECTS.find((p) => p.featured);
+
+/** Google reads the site name shown in search results from this, on the home page only. */
+const siteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: PERSON.name,
+  alternateName: PERSON.alternateName,
+  url: `${SITE_URL}/`,
+};
 
 function Head({ id, title, note }: { id: string; title: string; note?: string }) {
   return (
@@ -23,6 +33,10 @@ function Head({ id, title, note }: { id: string; title: string; note?: string })
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd).replace(/</g, "\\u003c") }}
+      />
       {/* Hero */}
       <section className="band hero hero-full" aria-labelledby="hero-title">
         <div className="wrap">
