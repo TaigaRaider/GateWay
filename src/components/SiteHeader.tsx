@@ -9,7 +9,7 @@ import { PERSON, whatsappLink } from "@/content/site";
 const LINKS = [
   { href: "/#work", label: "Work" },
   { href: "/#services", label: "Services" },
-  { href: "/#about", label: "About" },
+  { href: "/about", label: "About" },
   { href: "/voice", label: "Voice" },
 ];
 

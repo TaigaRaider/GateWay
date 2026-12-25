@@ -165,11 +165,13 @@ export const SERVICES = [
     title: "Web apps and dashboards",
     desc: "React and Next.js interfaces wired to your real data, built to work on the phone your customers already use.",
     ask: "I need a web app or dashboard.",
+    page: { href: "/web-apps", label: "More about web apps" },
   },
   {
     title: "Cross-platform mobile apps",
     desc: "One app for Android and iPhone from a single C# codebase, built with .NET MAUI and XAML.",
     ask: "I need a mobile app.",
+    page: { href: "/mobile-apps", label: "More about mobile apps" },
   },
   {
     title: "Backends, APIs and databases",
@@ -187,6 +189,75 @@ export const SERVICES = [
     ask: "I'd like to book you for a voice-over.",
     href: "/voice",
   },
+];
+
+export type ServicePageContent = {
+  /** The title Google shows. The person's name is added after it. */
+  title: string;
+  description: string;
+  heading: string;
+  intro: string;
+  /** Completes "Hi Timothy, …" in the WhatsApp message. */
+  ask: string;
+  included: { title: string; text: string }[];
+  /** Projects with this tag are shown as examples. */
+  tag: string;
+  workTitle: string;
+  choose: { title: string; text: string[]; href: string; link: string };
+};
+
+export const WEB_PAGE: ServicePageContent = {
+  title: "Web app and dashboard developer in Abuja",
+  description: "Web apps and dashboards built in Abuja with React, Next.js and Node.js, on a database designed from your requirements. See examples and ask for a price.",
+  heading: "Web app and dashboard developer in Abuja",
+  intro: "I turn a messy process into one web app your team or customers can open from a link: the interface, the API behind it and the database underneath.",
+  ask: "I need a web app or dashboard.",
+  included: [
+    { title: "An interface people can use", text: "Built with React and Next.js, and designed for the phone your customers already use as well as the desktop." },
+    { title: "A backend and a database", text: "A Node.js and Express API on an SQL database, with the tables designed from your requirements, not patched on later." },
+    { title: "A plan you can check first", text: "I interview you and your users, then draw UML class diagrams. You can correct the plan before any code is written." },
+  ],
+  tag: "React",
+  workTitle: "Web apps I've built",
+  choose: {
+    title: "Web app or mobile app?",
+    text: [
+      "A web app suits you when people should be able to open it from a link, on any device, without installing anything. Dashboards, booking and application systems, and internal tools usually fit here.",
+      "A mobile app suits you when people will use it every day, or when it needs the phone itself: the camera, notifications, or working without a connection.",
+    ],
+    href: "/mobile-apps",
+    link: "See how I build mobile apps",
+  },
+};
+
+export const MOBILE_PAGE: ServicePageContent = {
+  title: ".NET MAUI mobile app developer in Abuja",
+  description: "Android and iPhone apps from a single C# codebase, built in Abuja with .NET MAUI and XAML. See how a project goes and ask for a price.",
+  heading: "Mobile app developer in Abuja, building with .NET MAUI",
+  intro: "I build one app for Android and iPhone from a single C# codebase, so you don't pay for the same app to be written twice.",
+  ask: "I need a mobile app.",
+  included: [
+    { title: "One codebase, both phones", text: ".NET MAUI is Microsoft's framework for cross-platform apps. The logic is written once in C#, the screens in XAML, and most of it is shared between Android and iPhone." },
+    { title: "The backend it talks to", text: "Most apps need somewhere to keep accounts and data. I can build the API and the database as part of the same project." },
+    { title: "A plan you can check first", text: "I write your requirements down in plain words, then model them as UML class diagrams, so we agree on the app before I build it." },
+  ],
+  tag: ".NET MAUI",
+  workTitle: "Mobile apps I've built",
+  choose: {
+    title: "Do you need a mobile app?",
+    text: [
+      "A mobile app is worth it when people will use it every day, or when it needs the phone itself: the camera, notifications, or working without a connection.",
+      "If people will only visit now and then, a web app is often the better start. It opens from a link, there is nothing to install, and there is no app store review to wait for.",
+    ],
+    href: "/web-apps",
+    link: "See how I build web apps",
+  },
+};
+
+/** What Timothy is studying now. Study, not services: don't present it as paid work. */
+export const LEARNING = [
+  { title: "Software Engineering", text: "I'm in 300 level of a BSc in Software Engineering at Nile University of Nigeria, in Abuja." },
+  { title: "Machine learning", text: "I'm studying machine learning in Python, starting with linear and logistic regression models in scikit-learn, with NumPy and pandas to prepare the data." },
 ];
 
 export const PROCESS = [

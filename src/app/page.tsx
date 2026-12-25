@@ -3,6 +3,8 @@ import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
 import HearMe from "@/components/HearMe";
 import ProblemToPeace from "@/components/ProblemToPeace";
+import SectionHead from "@/components/SectionHead";
+import Stories from "@/components/Stories";
 import {
   hasCaseStudy, PERSON, PROCESS, PROJECTS, PROOF, ROLE_LINE, SERVICES, STACK, TESTIMONIALS, TIMELINE, whatsappLink,
 } from "@/content/site";
@@ -18,17 +20,6 @@ const siteJsonLd = {
   alternateName: PERSON.alternateName,
   url: `${SITE_URL}/`,
 };
-
-function Head({ id, title, note }: { id: string; title: string; note?: string }) {
-  return (
-    <div className="head" data-reveal="wipe">
-      <div className="wrap">
-        <h2 id={id}>{title}</h2>
-        {note && <span>{note}</span>}
-      </div>
-    </div>
-  );
-}
 
 export default function Home() {
   return (
@@ -114,7 +105,7 @@ export default function Home() {
 
       {/* Services */}
       <section aria-labelledby="services">
-        <Head id="services" title="What I can do for you" note="Prices on request" />
+        <SectionHead id="services" title="What I can do for you" note="Prices on request" />
         <div className="band"><div className="wrap">
           <div className="svc">
             {SERVICES.map((s) => (
@@ -122,6 +113,7 @@ export default function Home() {
                 <h3>{s.title}</h3>
                 <p className="soft">{s.desc}</p>
                 <p className="price">Price on request</p>
+                {s.page && <Link href={s.page.href}>{s.page.label}</Link>}
                 {s.href ? (
                   <Link href={s.href}>Hear the voice work</Link>
                 ) : (
@@ -135,7 +127,7 @@ export default function Home() {
 
       {/* Process */}
       <section aria-labelledby="process">
-        <Head id="process" title="How a project goes" />
+        <SectionHead id="process" title="How a project goes" />
         <div className="band"><div className="wrap">
           <ol className="steps">
             {PROCESS.map((s) => (
@@ -147,7 +139,7 @@ export default function Home() {
 
       {/* About */}
       <section aria-labelledby="about">
-        <Head id="about" title="About me" />
+        <SectionHead id="about" title="About me" />
         <div className="band"><div className="wrap">
           <div className="about">
             <Image className="portrait" data-reveal="drop" src="/images/portrait.webp" alt="Adetunji Timothy Ojo in a striped cap and a pinstriped top, looking into the camera" width={883} height={1104} sizes="(max-width: 860px) 90vw, 420px" />
@@ -164,33 +156,8 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="stories">
-            <div data-reveal>
-              <h3>Why software?</h3>
-              <p>
-                I love to imagine, to ponder and to think, and I also love tech. Ever since I was young, I&apos;ve watched
-                phone reviews and teardowns. Software is just the starting point: I apply my understanding of programming
-                languages and computer logic to engineer solutions to everyday problems, and even niche needs, on my
-                journey into true full-stack engineering.
-              </p>
-            </div>
-            <div data-reveal>
-              <h3>Why voice acting?</h3>
-              <p>
-                My love for imagining meant I loved playing with my toys. The joy of giving each one its own voice and
-                character made me love voice acting. It may sound childish, but I&apos;ve started to embrace that my voice
-                is a gift from God, and I&apos;m not about to bury my talent.
-              </p>
-            </div>
-            <div data-reveal>
-              <h3>Beyond work</h3>
-              <p>
-                You&apos;d think a developer would have no life outside designing, coding and debugging. Well, I break
-                chains. I love racing, art, perfumery and photography, especially cloud photography. I love worshipping
-                my God, Yahweh (<bdi lang="he" dir="rtl">יהוה</bdi>), and spending quality time with my friends.
-              </p>
-            </div>
-          </div>
+          <Stories />
+          <p className="more-link"><Link href="/about">More about me</Link></p>
 
           <ol className="tl" aria-label="Timeline">
             {TIMELINE.map((t) => (
@@ -204,7 +171,7 @@ export default function Home() {
 
       {/* Stack */}
       <section aria-labelledby="stack">
-        <Head id="stack" title="Tools I use" />
+        <SectionHead id="stack" title="Tools I use" />
         <div className="band"><div className="wrap stack">
           {STACK.map((g) => (
             <div key={g.group} data-reveal>
@@ -218,7 +185,7 @@ export default function Home() {
       {/* Testimonials: hidden until real quotes are added in content/site.ts */}
       {TESTIMONIALS.length > 0 && (
         <section aria-labelledby="said">
-          <Head id="said" title="What people say" />
+          <SectionHead id="said" title="What people say" />
           <div className="band"><div className="wrap quotes">
             {TESTIMONIALS.map((t) => (
               <figure key={t.name} className="card" data-reveal>
@@ -232,7 +199,7 @@ export default function Home() {
 
       {/* Contact */}
       <section aria-labelledby="contact">
-        <Head id="contact" title="Bring me the problem" />
+        <SectionHead id="contact" title="Bring me the problem" />
         <div className="band" style={{ borderBottom: "var(--rule) solid var(--ink)" }}><div className="wrap contact">
           <div>
             <p className="lede">The fastest way is WhatsApp. Describe what&apos;s going wrong in a few lines and I&apos;ll tell you how I&apos;d approach it and what it would take.</p>

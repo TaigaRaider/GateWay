@@ -41,6 +41,7 @@ const BOOT =
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": `${SITE_URL}/#person`,
   name: PERSON.name,
   alternateName: PERSON.alternateName,
   jobTitle: "Full-stack engineer",
