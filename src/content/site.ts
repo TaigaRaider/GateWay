@@ -116,7 +116,7 @@ export const PROJECTS: Project[] = [
     problem: "Internships needed one place where students can apply and follow their status, and where teams can review every candidate.",
     role: "I built the backend: the Express API, the database, sign-in and file uploads. My teammate, Olufikayo Sharon Amos, built the frontend.",
     built: "Three connected dashboards. Applicants apply for roles and respond to offers. Admins review applications, schedule interviews and negotiate offers. Once a hire is confirmed, the applicant's account becomes an intern account, with an onboarding checklist, documents and tasks.",
-    result: null,
+    result: "A company will soon start using IAMS to manage its internships.",
   },
   {
     slug: "rainboard",
