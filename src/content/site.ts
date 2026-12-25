@@ -46,7 +46,7 @@ export type Project = {
   /** Leave out while the repository is private: visitors would only see an error. */
   repo?: string;
   live?: string;
-  /** Short note under the live-site button, such as a slow start. */
+  /** Short note under the buttons, such as a slow start or "not in the app stores yet". */
   liveNote?: string;
   /** Case-study sections. A null section stays hidden until it has text. */
   /** What was frustrating, and for whom? */
@@ -66,16 +66,32 @@ export const PROJECTS: Project[] = [
     summary: "An anonymous bulletin board: open and private rooms, @mentions, and notes that anyone can add a thought to.",
     year: "2026",
     tags: ["React", "Node.js", "Express", "SQLite"],
-    img: "/images/tabloid.webp",
+    img: "/images/tabloid-board.webp",
     imgW: 2400,
     imgH: 1350,
     imgAlt: "The Tabloid's open Lobby, with rooms on the left and coloured notes on the board",
-    phoneImg: "/images/tabloid-phone.webp",
+    phoneImg: "/images/tabloid-board-phone.webp",
     featured: true,
     live: "https://thetabloid.vercel.app",
     problem: "Anyone who wanted to explain something needed a space to do it anonymously, and to build on each other's ideas without putting their names to them.",
     role: "I built all of it myself, from the React frontend to the Express backend and the database.",
     built: "A shared board of notes, with an open Lobby plus public and private rooms. People post under a handle instead of their name, @mention each other, and add thoughts to other people's notes. Shared notes are protected too: once others have written on one, its author can't delete it until at least half of them agree.",
+    result: null,
+  },
+  {
+    slug: "tabloid-mobile",
+    title: "Tabloid Mobile",
+    summary: "The Tabloid as a phone app: one C# codebase for Android and iPhone, on the same live board as the website.",
+    year: "2026",
+    tags: [".NET MAUI", "C#", "XAML"],
+    img: "/images/tabloid-mobile-classes.webp",
+    imgW: 2400,
+    imgH: 1350,
+    imgAlt: "Class diagram of Tabloid Mobile: the board, search and mentions share one feed design, and reach The Tabloid through one API class",
+    liveNote: "It isn't in the app stores yet.",
+    problem: "The Tabloid started as a website. Tabloid Mobile brings the same board to phones as an app of its own, so people can explain something or answer someone from wherever they are.",
+    role: null,
+    built: "People can sign in, read and search the Lobby and their spaces, post notes, add thoughts, and see every note that mentions them. Each person writes in their own colour, picked from a colour wheel. I kept everything that isn't a screen in its own C# library, so it can be tested against the real API without a phone.",
     result: null,
   },
   {
@@ -189,7 +205,7 @@ export const PROCESS = [
 
 export const TIMELINE = [
   { period: "Now", title: "Freelance full-stack engineer", note: "Building web systems for clients while completing a BSc in Software Engineering at Nile University of Nigeria. Also studying machine learning, starting with linear and logistic regression." },
-  { period: "2026", title: "IAMS, The Tabloid, RainBoard and Campus-Cup", note: "An internship management system, an anonymous bulletin board, a live weather dashboard and a campus sports league manager." },
+  { period: "2026", title: "Tabloid Mobile, IAMS, The Tabloid, RainBoard and Campus-Cup", note: "A phone app, an internship management system, an anonymous bulletin board, a live weather dashboard and a campus sports league manager." },
   { period: "Earlier", title: "Foundations", note: "JavaScript, HTML and CSS from first principles: building the small things properly." },
 ];
 

@@ -49,10 +49,10 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
                 ))}
               </dl>
             )}
-            <div className="links">
+            {(p.live || p.repo) && <div className="links">
               {p.live && <a className="btn" href={p.live} target="_blank" rel="noopener noreferrer">Open the live site</a>}
               {p.repo && <a className="btn btn-plain" href={p.repo} target="_blank" rel="noopener noreferrer">View the code</a>}
-            </div>
+            </div>}
             {p.liveNote && <p className="soft" style={{ marginTop: "var(--s2)" }}>{p.liveNote}</p>}
           </div>
           <div className="card" style={{ overflow: "hidden" }}>

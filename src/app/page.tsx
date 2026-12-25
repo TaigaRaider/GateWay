@@ -85,7 +85,7 @@ export default function Home() {
                 <Image src={p.img} alt={p.imgAlt} width={p.imgW} height={p.imgH} sizes="(max-width: 860px) 100vw, 60vw" />
               </div>
               <div className="body">
-                <div className="meta"><span>{p.live ? "Live" : "Source on GitHub"}</span>{p.year && <span>{p.year}</span>}</div>
+                <div className="meta"><span>{p.live ? "Live" : p.repo ? "Source on GitHub" : "In development"}</span>{p.year && <span>{p.year}</span>}</div>
                 <h3>{p.title}</h3>
                 <p className="soft">{p.summary}</p>
                 <ul className="tags" aria-label="Built with">{p.tags.map((t) => <li key={t}>{t}</li>)}</ul>
