@@ -170,6 +170,7 @@ p { max-width: 65ch; }
 .svc article:last-child { border-right: 0; }
 .svc .price { font-weight: 700; font-size: var(--t-sm); }
 .svc a { margin-top: auto; font-weight: 800; }
+.svc a + a { margin-top: 0; }
 /* Five services: three across, then two */
 @media (min-width: 1101px) {
   .svc { grid-template-columns: repeat(6, minmax(0, 1fr)); }
@@ -200,6 +201,9 @@ p { max-width: 65ch; }
 .tl li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--s2); padding: var(--s3) 0; border-bottom: 2px solid var(--ink); }
 .tl b { font-weight: 900; }
 .tl p { font-size: var(--t-sm); color: var(--soft); margin-top: 4px; }
+
+.stories-flush { margin: 0 auto; }
+.more-link { margin-bottom: var(--s6); font-weight: 800; }
 
 /* ─── Stack ─── */
 .stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--s5) var(--s4); }
@@ -244,6 +248,14 @@ p { max-width: 65ch; }
   .bar .btn { box-shadow: none; min-height: 48px; padding: 8px; }
   body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 }
+
+/* ─── Service + About pages ─── */
+.page-title { font-size: clamp(2rem, 5vw, 3.75rem); max-width: 18ch; }
+.page-lede { margin-top: var(--s3); }
+.about-text .links { margin-top: 0; }
+.about-text p a, .more-link a { text-decoration: underline; }
+.proj-grid { display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.proj-grid .shot { aspect-ratio: 16 / 9; }
 
 /* ─── Case study + voice pages ─── */
 .back { font-weight: 800; display: inline-block; margin-bottom: var(--s4); }

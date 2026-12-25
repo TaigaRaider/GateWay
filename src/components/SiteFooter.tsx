@@ -31,6 +31,9 @@ export default function SiteFooter() {
           <b>Pages</b>
           <ul>
             <li><Link href="/#work">Work</Link></li>
+            <li><Link href="/web-apps">Web apps</Link></li>
+            <li><Link href="/mobile-apps">Mobile apps</Link></li>
+            <li><Link href="/about">About</Link></li>
             <li><Link href="/voice">Voice</Link></li>
             <li><Link href="/#contact">Contact</Link></li>
           </ul>
