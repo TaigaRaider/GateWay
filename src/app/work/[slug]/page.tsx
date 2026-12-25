@@ -3,6 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PROJECTS, whatsappLink } from "@/content/site";
+import { pageMetadata } from "@/lib/metadata";
+
+// Unknown addresses are settled before the response starts, so they return a real 404 instead of a 200.
+export const ensureStatic = "navigation";
 
 export function generateStaticParams() {
   return PROJECTS.map((p) => ({ slug: p.slug }));
@@ -12,7 +16,7 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const { slug } = await params;
   const p = PROJECTS.find((x) => x.slug === slug);
   if (!p) return {};
-  return { title: p.title, description: p.summary, alternates: { canonical: `/work/${p.slug}` } };
+  return pageMetadata({ title: p.seoTitle ?? p.title, description: p.summary, path: `/work/${p.slug}`, image: null });
 }
 
 export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {

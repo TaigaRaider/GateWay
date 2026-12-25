@@ -4,6 +4,8 @@
 
 export const PERSON = {
   name: "Adetunji Timothy Ojo",
+  /** The same name in the other order, so Google connects both. */
+  alternateName: "Ojo Adetunji Timothy",
   role: "Full-stack engineer",
   city: "Abuja",
   email: "o.adetunjitimothy@gmail.com",
@@ -33,6 +35,8 @@ export const PROOF = [
 export type Project = {
   slug: string;
   title: string;
+  /** The title Google shows: the name plus what the project is. Falls back to `title`. */
+  seoTitle?: string;
   summary: string;
   year: string | null;
   tags: string[];
@@ -63,6 +67,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "the-tabloid",
     title: "The Tabloid",
+    seoTitle: "The Tabloid: anonymous bulletin board app",
     summary: "An anonymous bulletin board: open and private rooms, @mentions, and notes that anyone can add a thought to.",
     year: "2026",
     tags: ["React", "Node.js", "Express", "SQLite"],
@@ -81,6 +86,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "iams",
     title: "IAMS",
+    seoTitle: "IAMS: internship management system",
     summary: "An internship application and management system that follows a student from applying, through interviews and offers, to their first tasks as an intern.",
     year: "2026",
     tags: ["React", "Node.js", "Express", "SQLite"],
@@ -99,6 +105,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "rainboard",
     title: "RainBoard",
+    seoTitle: "RainBoard: weather dashboard in React",
     summary: "A weather dashboard that tells you, at a glance, whether today is a day to stay in.",
     year: "2026",
     tags: ["React", "CSS"],
@@ -116,6 +123,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "campus-cup",
     title: "Campus-Cup",
+    seoTitle: "Campus-Cup: campus sports league manager",
     summary: "An intramural sports league manager built to raise student participation and trust in campus leagues.",
     year: "2026",
     tags: ["Python", "Textual"],
@@ -132,6 +140,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "calc",
     title: "Calc",
+    seoTitle: "Calc: online scientific calculator",
     summary: "An online scientific calculator, and my first step into JavaScript and web development.",
     year: null,
     tags: ["HTML", "CSS", "JavaScript"],

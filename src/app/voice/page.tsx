@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { PERSON, VOICE, whatsappLink } from "@/content/site";
 
-export const metadata: Metadata = {
-  title: "Voice-over and voice acting",
-  description: `${PERSON.name}: voice-over artist and voice actor in ${PERSON.city}, Nigeria.`,
-  alternates: { canonical: "/voice" },
-};
+export const metadata: Metadata = pageMetadata({
+  title: `Voice-over artist and voice actor in ${PERSON.city}`,
+  description: `Listen to ${PERSON.name}, a voice-over artist and voice actor in ${PERSON.city}, Nigeria, and book a voice session on WhatsApp.`,
+  path: "/voice",
+});
 
 export default function Voice() {
   return (
