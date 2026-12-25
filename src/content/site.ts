@@ -95,7 +95,7 @@ export const PROJECTS: Project[] = [
     imgAlt: "Three Tabloid Mobile screens: an open note with its replies, the Lobby, and the colour wheel",
     liveNote: "It isn't in the app stores yet.",
     problem: "The Tabloid started as a website. Tabloid Mobile brings the same board to phones as an app of its own, so people can explain something or answer someone from wherever they are.",
-    role: null,
+    role: "I built all of it myself: the screens in XAML, the C# behind them, and the connection to The Tabloid's API.",
     built: "People can sign in, read and search the Lobby and their spaces, post notes, add thoughts, and see every note that mentions them. Each person writes in their own colour, picked from a colour wheel. I kept everything that isn't a screen in its own C# library, so it can be tested against the real API without a phone.",
     result: null,
   },
