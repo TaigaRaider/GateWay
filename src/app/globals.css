@@ -275,31 +275,15 @@ p { max-width: 65ch; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
-/* ─── Preloader: code editor ───
-   Total ≈ 1.6s, then lifts away. Hidden on repeat visits (html.seen) and under reduced motion. */
+/* ─── Preloader: white strip ───
+   Fills in 0.65s, gone by about 1.1s. Hidden on repeat visits (html.seen) and under reduced motion. */
 .pre {
   position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: var(--gutter);
   background: var(--paper);
-  animation: pre-out 380ms cubic-bezier(.7, 0, .3, 1) 1.45s forwards;
+  animation: pre-out 380ms cubic-bezier(.7, 0, .3, 1) 750ms forwards;
 }
-.pre-win { width: min(100%, 520px); background: var(--card); color: var(--ink); border: var(--rule) solid var(--ink); box-shadow: var(--shadow) var(--shadow) 0 var(--grey); }
-.pre-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 2px solid var(--ink); font: 700 .8125rem/1 var(--font); }
-.pre-bar i { width: 11px; height: 11px; border: 2px solid var(--ink); }
-.pre-bar i:first-child { background: var(--ink); }
-.pre-bar span { margin-left: auto; }
-.pre-code { margin: 0; padding: 18px 14px 22px; font: 500 clamp(.8rem, 3.4vw, .95rem)/1.9 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; overflow: hidden; }
-.pre-line { display: flex; gap: 14px; white-space: pre; }
-.pre-line b { width: 1.2em; text-align: right; color: #6d7178; font-weight: 400; }
-.pre-line code {
-  display: inline-block; overflow: hidden; width: 0; border-right: 2px solid transparent;
-  animation: type 380ms steps(var(--w), end) forwards, caret 380ms step-end;
-  animation-delay: calc(var(--i) * 380ms + 120ms), calc(var(--i) * 380ms + 120ms);
-}
-.pre-code .k { color: #8fa3bf; }
-.pre-code .f { color: #e6e8eb; font-weight: 700; }
-.pre-code .c { color: #8b8f96; }
-@keyframes type { to { width: calc(var(--w) * 1ch); } }
-@keyframes caret { 0%, 100% { border-right-color: var(--ink); } }
+.pre i { width: min(60%, 320px); height: 6px; background: #fff; transform-origin: left; animation: pre-fill 650ms cubic-bezier(.7, 0, .2, 1) both; }
+@keyframes pre-fill { from { transform: scaleX(0); } }
 @keyframes pre-out { to { transform: translateY(-100%); visibility: hidden; } }
 html.seen .pre { display: none; }
 
@@ -308,7 +292,7 @@ html.seen .pre { display: none; }
   from { opacity: 0; transform: translate(-10px, -10px); }
   to { opacity: 1; transform: none; }
 }
-.hero [data-enter] { animation: land 420ms cubic-bezier(.2, .9, .3, 1.2) both; animation-delay: calc(var(--d, 0) * 90ms + 1.6s); }
+.hero [data-enter] { animation: land 420ms cubic-bezier(.2, .9, .3, 1.2) both; animation-delay: calc(var(--d, 0) * 90ms + 900ms); }
 html.seen .hero [data-enter] { animation-delay: calc(var(--d, 0) * 90ms + 80ms); }
 
 /* Scroll reveal only hides things once JavaScript has run (html.js), so nothing is lost without it. */
